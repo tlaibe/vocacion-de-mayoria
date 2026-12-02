@@ -144,13 +144,48 @@ input:focus,select:focus{border-color:var(--slate);outline:none;box-shadow:0 0 0
 footer{padding:36px 0 56px;font-size:14px;color:var(--sub)}
 footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
+
+/* temas del documento */
+.doc-barra{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 20px}
+.prio-estado{font-size:14px;color:var(--sub)}
+.temas{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);counter-reset:t}
+.tema{border-bottom:1px solid var(--rule);padding:18px 0}
+.tema-cab{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) auto;gap:8px 28px;align-items:start}
+@media(max-width:900px){.tema-cab{grid-template-columns:minmax(0,1fr)}}
+.tema h3{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.2;margin:2px 0 0}
+.tema blockquote{margin:0;font-family:var(--serif);font-size:17.5px;line-height:1.5;color:var(--ink)}
+.tema-acc{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:900px){.tema-acc{justify-content:flex-start}}
+.tema-acc button{font:600 13.5px var(--sans);border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:38px;white-space:nowrap}
+.tema-acc button:hover{border-color:var(--ink)}
+.tema-acc .t-prio[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.tema-acc .t-leer[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tema.prio h3::before{content:attr(data-rank);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--rojo);color:#fff;font:700 13px var(--sans);margin-right:8px;vertical-align:3px}
+.tema-texto{max-width:720px;margin:14px 0 4px auto;padding-left:0}
+@media(min-width:901px){.tema-texto{margin-left:288px}}
+.tema-texto p{font-family:var(--serif);font-size:18px;line-height:1.7;margin:0 0 14px}
+.corrido{margin-top:28px}
+.corrido summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.corrido .doc{margin-top:12px}
+.form-temas{margin:4px 0 18px;padding:14px 16px;background:var(--panel);font-size:14.5px}
+.form-temas b{display:block;margin-bottom:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:4px 6px 4px 12px;font-size:13.5px}
+.chip button{all:unset;cursor:pointer;width:22px;height:22px;display:grid;place-items:center;border-radius:50%}
+.chip button:hover{background:var(--panel)}
+textarea{width:100%;font:16px/1.5 var(--sans);padding:12px 14px;border:1.5px solid var(--rule);border-radius:4px;background:var(--field);color:var(--ink);min-height:96px;resize:vertical}
+textarea:focus{border-color:var(--slate);outline:none}
 /* panel de revisión de marca (solo vista previa) */
-.rev{position:fixed;right:16px;bottom:16px;z-index:50;width:min(340px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--rule);border-top:3px solid var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:14px}
-.rev header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;cursor:pointer;gap:8px}
+.rev{position:fixed;top:70px;right:max(5vw,18px);z-index:50;display:none;width:min(340px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--rule);border-top:3px solid var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:14px}
+.rev.abierto{display:block}
+.rev header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 6px;gap:8px}
 .rev header b{font-family:var(--serif);font-size:16px}
 .rev header span{color:var(--sub);font-size:12.5px}
 .rev .cuerpo{padding:0 14px 14px;max-height:60vh;overflow:auto}
-.rev.cerrado .cuerpo{display:none}
+.marca-btn{font:600 14px var(--sans);background:transparent;color:var(--ink);border:1.5px solid var(--rule);border-radius:4px;padding:0 12px;min-height:40px;cursor:pointer;white-space:nowrap}
+.marca-btn:hover,.marca-btn[aria-expanded=true]{border-color:var(--ink)}
+.marca-btn span{display:inline-block;transition:transform .2s}.marca-btn[aria-expanded=true] span{transform:rotate(180deg)}
+@media(max-width:760px){.rev{top:66px;right:12px}}
 .rev .nota-rev{color:var(--sub);font-size:12.5px;margin:0 0 10px}
 .op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
 .op button.ver{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:600;min-height:32px}
@@ -171,8 +206,9 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <a class="logo" href="#inicio"><i aria-hidden="true"></i><span class="brand-name">Fuerza de Mayoría</span></a>
     <div class="links">
       <a href="#carta">La carta</a>
-      <a href="#documento">Documento</a>
+      <a href="#documento">Temas</a>
       <a href="#firmantes">Firmantes</a>
+      <button type="button" class="marca-btn" id="marca-btn" aria-expanded="false" aria-controls="rev" hidden>Marca <span aria-hidden="true">▾</span></button>
       <a class="cta" href="#firmar">Firmar</a>
     </div>
   </div>
@@ -221,19 +257,161 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <section class="band tinted" id="documento">
   <div class="w">
-    <h2>El documento</h2>
-    <p class="lede">Texto completo de la reflexión de Mario Marcel, enriquecido con las observaciones de sus firmantes fundadores.</p>
-    <div class="doc-wrap">
-      <nav class="indice" aria-label="Secciones del documento">
-        <p>Secciones</p>
-        <a href="#una-historia-excepcional-un-futuro-por-c">Una historia excepcional, un futuro por construir</a>
-        <a href="#dilemas-de-cara-al-futuro">Dilemas de cara al futuro</a>
-        <a href="#hacia-un-partido-con-vocacion-de-mayoria">Hacia un partido con vocación de mayoría</a>
-        <a href="#una-agenda-para-la-mayoria">Una agenda para la mayoría</a>
-        <a href="#recuperar-el-futuro-para-el-pueblo-chile">Recuperar el futuro para el pueblo chileno</a>
-      </nav>
-      <div>
-        <article class="doc plegado" id="doc">
+    <h2>El documento, por temas</h2>
+    <p class="lede">La reflexión de Mario Marcel en doce temas. Lee cada uno, elige hasta tres que te parezcan prioritarios y, si quieres, sugiere qué agregarías. Tus prioridades y sugerencias viajan con tu firma.</p>
+    <div class="doc-barra">
+      <a class="cta" href="https://tlaibe.github.io/fuerza-de-mayoria/documento.pdf" target="_blank" rel="noopener">Descargar el documento completo (PDF)</a>
+      <span class="prio-estado" id="prio-estado">Aún no eliges temas prioritarios.</span>
+    </div>
+    <ol class="temas" id="temas">
+      <li class="tema" data-id="nicho">
+        <div class="tema-cab">
+          <h3>Nicho o mayoría</h3>
+          <blockquote>«Un partido con vocación de mayoría no se protege, sino que busca ser permeado por la sociedad.»</blockquote>
+          <div class="tema-acc">
+            <button type="button" class="t-leer" aria-expanded="false" aria-controls="tx-nicho">Leer el tema</button>
+            <button type="button" class="t-prio" aria-pressed="false">Priorizar</button>
+            <button type="button" class="t-sug">Sugerir algo</button>
+          </div>
+        </div>
+        <div class="tema-texto" id="tx-nicho" hidden><p>Lo anterior obliga a que los socialistas nos formulemos una pregunta fundamental: ¿Queremos seguir siendo un partido de nicho, dentro de coaliciones lideradas por otros, o queremos transformarnos en un partido con vocación de mayoría?</p><p>La opción entre estas dos alternativas no es trivial y no puede resolverse a través de caricaturas. No se trata de preguntarse si renovarse o morir, pues cualquiera de las dos opciones requiere de acciones que eviten la desaparición o irrelevancia del Partido. Tampoco se trata de imponer un liderazgo al interior de una coalición. La pregunta central es qué queremos ser en un momento en que se desarrollan profundos cambios en la sociedad y la economía.</p><p>Sobrevivir en un nicho, implicaría reforzar elementos identitarios del partido, fortalecer ciertos liderazgos emblemáticos, diferencias propuestas en ciertas áreas, visibilizar el trabajo parlamentario, fortalecer la cohesión interna mediante acuerdos entre las diversas corrientes, reforzar los cuadros internos, limitar los disensos, elaborar y negociar pactos. Ser un partido de nicho implica fundamentalmente proteger y preservar, tarea no trivial en nuestros días, pero también limitada en ambición y alcance.</p><p>Transformarse en un partido con vocación de mayoría, por su parte, implica ampliar la convocatoria e interlocución con la ciudadanía, entender sus preocupaciones, emociones, necesidades, hablar con un lenguaje comprensible y elaborar mensajes que integren y conecten con la ciudadanía.</p><p>Desarrollar una vocación de mayoría no equivale al “camino propio” que se discutió en la Democracia Cristiana durante muchos años, con la idea de liderar y gobernar solos, sin necesidad de aliados. Sí implica tener un peso específico y un ideario propio, que no emerja como contrapunto de otros, sino con capacidad de convocar, inspirar y liderar. Un partido con vocación de mayoría no se protege, sino que busca ser permeado por la sociedad.</p><p>Profundizar una cultura de nicho no parecerá para algunos como una mala perspectiva. Probablemente se sentirían más tranquilos y protegidos dentro de ella, mientras que la dinámica de las redes sociales facilitaría una lógica autorreferente y de autopreservación. La pregunta que tenemos que hacernos es si dicha estrategia tendría alguna capacidad para cambiar los destinos del país. Frente a ello, nos parece que la respuesta no es sólo negativa, sino contradictoria con la razón de ser de este Partido. “Contra el presente vergonzante, el socialismo surge ya”, dice nuestro himno. Una estrategia de nicho implica encerrarnos en nosotros mismos, contentarnos con acciones testimoniales, abandonar en la práctica nuestra vocación de cambio sin cargo de conciencia.</p><p>La vocación de mayoría es lo que ha caracterizado a muchos partidos socialistas y socialdemócratas en el mundo, permitiéndoles transformar a la sociedad enriqueciendo y no debilitando su tejido social, construyendo un ideario capaz de desafiar a fuerzas conservadoras poderosas, incluyendo las formas de opresión propias de los rígidos socialismos reales de su época.</p></div>
+      </li>
+      <li class="tema" data-id="historia">
+        <div class="tema-cab">
+          <h3>De dónde venimos</h3>
+          <blockquote>«Construir un nicho social y político ayuda a generar un piso firme de apoyo, pero también puede imponer un techo.»</blockquote>
+          <div class="tema-acc">
+            <button type="button" class="t-leer" aria-expanded="false" aria-controls="tx-historia">Leer el tema</button>
+            <button type="button" class="t-prio" aria-pressed="false">Priorizar</button>
+            <button type="button" class="t-sug">Sugerir algo</button>
+          </div>
+        </div>
+        <div class="tema-texto" id="tx-historia" hidden><p>A lo largo de sus 93 años de existencia, el Partido Socialista de Chile ha formado parte de diversas coaliciones políticas que condujeron los destinos del país. Aunque dichas coaliciones adquirieron diversas formas y sufrieron distintos destinos, en el balance el Partido ha dejado una impronta indeleble en la historia política de Chile. Esto es especialmente cierto desde el retorno a la democracia, donde el Partido Socialista ha sido el más estable –y por qué no decirlo, influyente—en coaliciones que han gobernado el país durante 28 años. Este papel lo ha ejercido no sólo desde responsabilidades en el Ejecutivo, sino también desde el Parlamento, los municipios y los gobiernos regionales.</p><p>La continuidad de la participación del Partido en la vida institucional del país, le ha permitido acumular una experiencia y capacidad de las que otros partidos carecen. Esta continuidad se explica a su vez por una base estable de apoyo y una militancia unida por la historia, los valores y la mística. Usando un término en boga, el PS sustentó su peso, influencia y liderazgo en un sólido nicho político y social.</p><p>Construir un nicho social y político ayuda a generar un piso firme de apoyo, pero también puede imponer un techo. Tomando como referente las votaciones de concejales en las elecciones municipales, el apoyo a candidatos socialistas se mantuvo en torno al 12% durante 20 años, hasta 2016, para bajar al entorno del 8% en las más recientes. Pese a ello, los acuerdos electorales, las tácticas políticas y la calidad de los candidatos socialistas han permitido que el PS tenga actualmente una favorable representación en la Cámara de Diputados (10 diputados y diputadas), el Senado (7 senadores y senadoras), los gobiernos regionales (3 gobernadores regionales) y los municipios (22 alcaldes y alcaldesas).</p><p>Aunque en todos los casos citados, la representación socialista es superior a la última votación de las listas del Partido de concejales, no puede asegurarse que esta favorable situación se mantenga en el futuro. Los profundos cambios en el entorno y la sustancial ampliación del universo de votantes una vez adoptada la inscripción universal con votación obligatoria generan el riesgo de reducir el techo de apoyo socialista. De ser así, la capacidad del Partido para influir el debate público y su liderazgo sea en el Gobierno o la Oposición, se verán reducidos.</p><p>Ser parte de una coalición tiene ventajas, pero también impone condiciones. Por un lado, las coaliciones permiten ampliar la convocatoria popular y acoger la diversidad del país. Por el otro, una coalición se sostiene sobre la base de concesiones mutuas y requiere de cohesión para mantenerse. Esto es especialmente complejo cuando las fuerzas políticas se agrupan en el curso del proceso electoral, sin una discusión programática profunda ni un diálogo sustantivo con la ciudadanía. Las coaliciones así constituidas están expuestas al oportunismo y al efectismo y dependen en buena medida de los liderazgos para sostenerse en el tiempo.</p><p>Los últimos 5 años presentan un buen ejemplo de las oportunidades y limitaciones que supone formar una coalición política. El PS apoyó sin condiciones a Gabriel Boric de cara a la segunda vuelta presidencial. El diálogo entre las fuerzas que lo apoyaron desde la primera vuelta y las que se incorporaron después se limitó a un “Acuerdo de Implementación Programática” que formuló una propuesta más realista de financiamiento, pero que estuvo lejos de representar un acuerdo en torno a valores, prioridades y propuestas. El liderazgo del Presidente, una vez en el Gobierno y el peso específico de los ministros, subsecretarios y autoridades regionales del Partido, permitió forjar una mayor unidad y responder a situaciones cambiantes sin tensionar a la coalición, pero esta puede ser más una excepción que una regla, como lo atestiguan las actuales tensiones al interior de la oposición.</p><p>Esta experiencia ilustra bien que la dinámica de las coaliciones políticas depende no sólo de como estas se constituyen, sino de que rol asume cada partido a su interior. El PS aportó experiencia, sensatez y responsabilidad a la coalición que apoyó al Presidente Boric, pero esos rasgos no fueron suficientes ni para liderarla ni para representar a un Partido que aspira a lograr transformaciones profundas en la sociedad.</p></div>
+      </li>
+      <li class="tema" data-id="sujeto">
+        <div class="tema-cab">
+          <h3>Un sujeto político más amplio</h3>
+          <blockquote>«El poder ya no emana sólo del capital en una actividad fabril…»</blockquote>
+          <div class="tema-acc">
+            <button type="button" class="t-leer" aria-expanded="false" aria-controls="tx-sujeto">Leer el tema</button>
+            <button type="button" class="t-prio" aria-pressed="false">Priorizar</button>
+            <button type="button" class="t-sug">Sugerir algo</button>
+          </div>
+        </div>
+        <div class="tema-texto" id="tx-sujeto" hidden><p>Las transformaciones en la economía han debilitado a la clase obrera y sus organizaciones tradicionales, han modificado las formas de producir, trabajar e insertarse en la economía y también han creado nuevos mecanismos de abuso y explotación. El poder ya no emana sólo del capital en una actividad fabril, sino que se extiende a las finanzas, los servicios desregulados, la economía digital y hasta el crimen organizado. Dicho poder se expresa no sólo a través del funcionamiento de los mercados, sino las redes de influencia, la publicidad, las redes sociales, la discriminación, la intimidación y las adicciones, como la ludopatía digital. En estas circunstancias, el sujeto político del socialismo, en lugar de estrecharse a los remanentes de las formas tradicionales de trabajo, debería ampliarse a todos aquellos que quieren cambiar lo que actualmente les entregan la economía, la sociedad y la política, desafiando a quienes buscan preservarlo.</p></div>
+      </li>
+      <li class="tema" data-id="abierto">
+        <div class="tema-cab">
+          <h3>Un partido abierto</h3>
+          <blockquote>«En lugar de una convocatoria guiada por las exclusiones debemos pensar en ampliarla…»</blockquote>
+          <div class="tema-acc">
+            <button type="button" class="t-leer" aria-expanded="false" aria-controls="tx-abierto">Leer el tema</button>
+            <button type="button" class="t-prio" aria-pressed="false">Priorizar</button>
+            <button type="button" class="t-sug">Sugerir algo</button>
+          </div>
+        </div>
+        <div class="tema-texto" id="tx-abierto" hidden><p>Un Partido con vocación de mayoría debe proponerse construir una base social y electoral capaz de impulsar y mantener los cambios que el país requiere. En nuestra vida política, los socialistas nos hemos enfrentado más de una vez al desafío de impulsar cambios profundos sin contar con una mayoría capaz de materializarlos y sustentarlos en el tiempo. La experiencia ha sido traumática y ha inspirado reflexiones profundas sobre nuestra comprensión de la democracia y de las formas legítimas de acción política a su interior. El Partido Socialista no nació como una vanguardia iluminada ni ha practicado el centralismo democrático, y cuando lo hemos olvidado lo hemos terminado pagando caro; peor aún, hemos llevado a que Chile pague un alto costo.</p><p>Lo anterior no significa actuar de forma pasiva y conformista; significa ser capaces de entender la raíz de los problemas de las grandes mayorías y conectarse con las sensibilidades de la gente. El pragmatismo ayuda al cambio cuando es parte de un camino y el camino existe cuando sabemos a dónde queremos llegar.</p><p>Desarrollar una vocación de mayoría también tiene implicancias para la vida interna del Partido. Significa cultivar el diálogo, convocar a sectores capaces de enriquecer nuestra visión y nuestra comprensión del país como los jóvenes, las mujeres, los sindicalistas, el mundo de la cultura, de la ciencia, del emprendimiento y cultivar nuestra presencia en todo el territorio. En lugar de una convocatoria guiada por las exclusiones debemos pensar en ampliarla de modo de poder incorporar la visión de amplios segmentos de la ciudadanía, fortalecer la democracia interna, generar mecanismos transparentes y abiertos de participación e incidencia en las decisiones estratégicas del Partido, profesionalizar nuestras capacidades de elaboración programática y vincular de manera más efectiva a los militantes y adherentes con los espacios institucionales, sociales y territoriales donde se desarrolla la acción socialista.</p><p>Integrar la diversidad de la militancia socialista, actual y potencial, es un justo reconocimiento a los socialistas que han asumido crecientemente liderazgos en el mundo sindical, estudiantil, regional y de la sociedad civil. Después de muchos cuestionamientos y el surgimiento de nuevas fuerzas y movimientos, los jóvenes socialistas se han puesto a la cabeza de numerosos centros y federaciones de estudiantes. Lo mismo ha ocurrido en el plano sindical, donde los socialistas han ampliado su representación en la dirigencia de la CUT, liderando la organización y llevado la voz de los trabajadores a los grandes debates del país. Esos liderazgos permiten concebir la acción política mucho más allá de alcanzar el control del gobierno, que muchas veces oscurece el verdadero sentido de nuestra acción política. Debemos aspirar a ser un partido capaz de elevar su voz, ejercer su liderazgo y renovarse desde distintas dimensiones de la vida del país.</p><p>Cultivar la amplitud también lleva a ponderar adecuadamente la atención y el mensaje a los grupos identitarios. La denuncia del abuso y la discriminación, el reconocimiento de derechos y la valoración de la diversidad deben ser sin duda parte de nuestro ideario, pero no deben oscurecer ni subordinar la atención a los problemas de las grandes mayorías del país. Debemos ser capaces de reposicionar una agenda en favor de grupos históricamente excluidos desde el reconocimiento a trayectorias de vida marcadas por el abuso y la discriminación, construyendo un discurso común y universal y no solo la sumatoria de siglas y e ismos. Nuestra lógica debe ser la de reconocer la diversidad de la sociedad y ampliar la inclusión, no la de imponer a unos sobre otros. La discriminación reproduce la desigualdad económica, la discriminación laboral, la sensación de vulnerabilidad, la violencia y limitaciones a la libertad. La vocación de mayoría no implica abandonar luchas contra la discriminación, más bien exige comprenderlas dentro de un proyecto universal de emancipación, igualdad y libertad.</p><p>Junto con ampliar su propia militancia y reflejar tal amplitud en las instancias de dirección, un Partido Socialista con vocación de mayoría debe ser capaz de crear nuevas instancias basadas en afinidades políticas, así como alianzas en torno a proyectos específicos. Nadie debe sentirse en condiciones de exigir lealtades artificiales a los socialistas ni de imponer una unidad sin contenido ni estrategia.</p></div>
+      </li>
+      <li class="tema" data-id="empatia">
+        <div class="tema-cab">
+          <h3>Emociones y empatía</h3>
+          <blockquote>«La empatía, no es simplemente compartir un sentimiento y apoyar una idea popular.»</blockquote>
+          <div class="tema-acc">
+            <button type="button" class="t-leer" aria-expanded="false" aria-controls="tx-empatia">Leer el tema</button>
+            <button type="button" class="t-prio" aria-pressed="false">Priorizar</button>
+            <button type="button" class="t-sug">Sugerir algo</button>
+          </div>
+        </div>
+        <div class="tema-texto" id="tx-empatia" hidden><p>Los cambios en la sociedad, el impacto de las redes sociales y las frustraciones públicas han ido llevando la política cada vez más al terreno de las emociones que dominan a la ciudadanía. Esa evolución ha perjudicado más a los sectores progresistas, tanto por la frustración respecto de las utopías en torno a las cuales tradicionalmente se han articulado, como por su progresivo distanciamiento derivado de la priorización de temáticas identitarias y formales que los han alejado de las grandes mayorías.</p><p>Frente a ello, los socialistas nos hemos debatido entre una lucha ideológica, un fuerte pragmatismo o una empatía superficial, rayana en el populismo. Ninguno de estos caminos ha sido especialmente provechoso y tampoco lo serán en el futuro. La empatía, no es simplemente compartir un sentimiento y apoyar una idea popular. La verdadera empatía se expresa en comprender las emociones, entender de dónde provienen, reemplazar los impulsos por estrategias y construir propuestas de política pública que representen una respuesta efectiva y sustantiva, integrándola a una agenda consistente de cambios.</p><p>La agenda de un Partido Socialista con vocación de mayoría, en consecuencia, debe conectar con las emociones que cruzan a la sociedad, ofreciendo respuestas marcadas por nuestro propio sello, transformándose en el corazón de nuestra propuesta al país.</p></div>
+      </li>
+      <li class="tema" data-id="seguridad">
+        <div class="tema-cab">
+          <h3>Seguridad y protección social</h3>
+          <blockquote>«La seguridad es una base fundamental desde donde ejercer la libertad y generar los cambios.»</blockquote>
+          <div class="tema-acc">
+            <button type="button" class="t-leer" aria-expanded="false" aria-controls="tx-seguridad">Leer el tema</button>
+            <button type="button" class="t-prio" aria-pressed="false">Priorizar</button>
+            <button type="button" class="t-sug">Sugerir algo</button>
+          </div>
+        </div>
+        <div class="tema-texto" id="tx-seguridad" hidden><p>Esto implica, en primer lugar, luchar contra la inseguridad y la incertidumbre que abruman a gran parte de los chilenos y chilenas y que es particular causa de angustia para las generaciones más jóvenes. Esta inseguridad se extiende desde el temor a ser víctima de un delito a la de sufrir una enfermedad crónica o perder el empleo. Los progresos hechos por el país en materia social bajo gobiernos progresistas no deberían ocultar el hecho de que se mantienen importantes vulnerabilidades, que incluso se han diversificado y nutrido del progreso tecnológico. Cuando el mundo avanza hacia una nueva era digital, en que se pone en duda hasta la capacidad del ser humano de controlar la inteligencia artificial, los chilenos exigen protección y apoyo, que no puede ser ofrecida más que por la propia sociedad organizada y el Estado como su instrumento. La seguridad es una base fundamental desde donde ejercer la libertad y generar los cambios.</p><p>No hay nada más contradictorio en la discusión pública actual que el contraste entre la certidumbre que se demanda para los grandes inversionistas y la incertidumbre que se tolera y aún cultiva para las grandes mayorías que no cuentan con medios para soportar una contingencia que amenaza su condición de vida.</p><p>Frente a esto, los socialistas debemos ponernos al frente de una agenda de protección social, donde el Estado movilice todos sus recursos, desde las policías, los organismos reguladores, la administración de justicia y las instituciones de la seguridad social, para proteger las libertades y las oportunidades de las personas. Debemos ser conscientes de que la inseguridad de muchos es producto de la concentración del poder y de la fuerza en unos pocos.</p></div>
+      </li>
+      <li class="tema" data-id="territorio">
+        <div class="tema-cab">
+          <h3>Descentralización</h3>
+          <blockquote>«…pensar el Estado en un sentido amplio, distribuido a lo largo de todo el territorio.»</blockquote>
+          <div class="tema-acc">
+            <button type="button" class="t-leer" aria-expanded="false" aria-controls="tx-territorio">Leer el tema</button>
+            <button type="button" class="t-prio" aria-pressed="false">Priorizar</button>
+            <button type="button" class="t-sug">Sugerir algo</button>
+          </div>
+        </div>
+        <div class="tema-texto" id="tx-territorio" hidden><p>A pesar de la importancia del Estado para ofrecer esa protección, sin embargo, debemos evitar la tentación de condicionar toda la agenda socialista al control del Gobierno Central. A estas alturas deberíamos saber que, por exitoso que sea, un partido político no va a estar siempre en el Gobierno y que la alternancia, especialmente en ciclos de cuatro años, genera avances y retrocesos que, combinados, pueden equivaler a la inmovilidad, la frustración y el desgaste. Esto debería alentarnos a consolidar cada avance en materia de protección social a través de la generación de derechos exigibles e instituciones que los protejan. Del mismo modo, el Partido Socialista debe hacer suyas las banderas de la descentralización, entendiéndola como una oportunidad de dar continuidad a la agenda progresista más allá de los ciclos políticos nacionales, llevar al Estado más cerca de la gente, reconocer la relación de las personas y las empresas con su entorno, generar oportunidades en los lugares donde se trabaja, crea y emprende, y renovar los cuadros dirigentes. El Partido debe ser capaz de desafiar la tradicional fijación de la izquierda con el poder central, para pensar el Estado en un sentido amplio, distribuido a lo largo de todo el territorio.</p></div>
+      </li>
+      <li class="tema" data-id="confianza">
+        <div class="tema-cab">
+          <h3>Confianza y comunidad</h3>
+          <blockquote>«La confianza y la cohesión se construyen sobre la base de experiencias concretas y sistemáticas de interacción social e institucional positiva.»</blockquote>
+          <div class="tema-acc">
+            <button type="button" class="t-leer" aria-expanded="false" aria-controls="tx-confianza">Leer el tema</button>
+            <button type="button" class="t-prio" aria-pressed="false">Priorizar</button>
+            <button type="button" class="t-sug">Sugerir algo</button>
+          </div>
+        </div>
+        <div class="tema-texto" id="tx-confianza" hidden><p>La distribución democrática del poder implica también fortalecer a la comunidad, generando mayor cohesión en la sociedad. Un desafío central a este respecto es vencer la desconfianza que domina las relaciones entre las personas y las de éstas con las instituciones. Existe abundante evidencia que muestra a Chile como un país dominado por la desconfianza, la que aísla a las personas, debilita a la sociedad, dificulta el trabajo cooperativo y el emprendimiento y alienta el oportunismo y el abuso. No cabe duda de que en Chile la desconfianza se retroalimenta con el individualismo, lo que significa que el dominio de este último no va a cambiar si no se enfrenta el fenómeno de la desconfianza. Debemos mirar a ésta como un verdadero veneno para la sociedad, así como a la cohesión como la expresión más amplia de la fraternidad y a la confianza en las instituciones como un ingrediente fundamental para la efectividad de la acción del Estado.</p><p>Valorar la confianza institucional y la cohesión social demanda una agenda concreta para impulsarlas. La experiencia indica que la confianza se puede perder rápidamente a partir de un escándalo o de un fraude, pero eso no implica necesariamente que ésta se recupere o se cultive sólo sobre la base de mayores controles y transparencia. La confianza y la cohesión se construyen sobre la base de experiencias concretas y sistemáticas de interacción social e institucional positiva. Esto implica generar mayores espacios y oportunidades para la vida en comunidad, mejorar y proteger los espacios públicos, generar instancias de mediación y resolución de conflictos, invertir en información, prevención y orientación. Los consultorios, escuelas, municipalidades, centros comunitarios y hasta comisarías deben ser mucho más que infraestructuras, para transformarse en espacios donde se experimente la vida en comunidad, libre de violencia y abusos. A través de las políticas públicas deben generarse instancias que acerquen a personas de orígenes distintos, a través de servicios comunitarios, organizaciones y asociaciones en las que se puedan expresar las capacidades e intereses de cada uno. Estos son temas que marcaron mucho al socialismo en su origen y que debemos recuperar como parte de nuestro sello.</p></div>
+      </li>
+      <li class="tema" data-id="crecimiento">
+        <div class="tema-cab">
+          <h3>Crecimiento, pymes y desarrollo</h3>
+          <blockquote>«Más que reconocer la importancia del crecimiento económico, los socialistas debemos generar nuestra propia agenda y propuestas sobre cómo alcanzarlo.»</blockquote>
+          <div class="tema-acc">
+            <button type="button" class="t-leer" aria-expanded="false" aria-controls="tx-crecimiento">Leer el tema</button>
+            <button type="button" class="t-prio" aria-pressed="false">Priorizar</button>
+            <button type="button" class="t-sug">Sugerir algo</button>
+          </div>
+        </div>
+        <div class="tema-texto" id="tx-crecimiento" hidden><p>Pero los países requieren también de una base material para ofrecer mejores condiciones de vida. Progresar significa ampliar esa base material, especialmente para los que carecen de recursos. Más que reconocer la importancia del crecimiento económico, los socialistas debemos generar nuestra propia agenda y propuestas sobre cómo alcanzarlo. Dicha agenda debe partir por reconocer todo el potencial productivo del país que es subutilizado como producto de las exclusiones, los abusos y las desigualdades. La menor participación laboral de las mujeres, la informalidad, el centralismo, la sobreexplotación de recursos naturales, el abuso de las empresas incumbentes, la dificultad de las pequeñas empresas para crecer y la exclusión financiera, le cuestan varios puntos de crecimiento a nuestra economía y hacen que lo que se llega a generar como crecimiento sea más desigual e insostenible.</p><p>En el caso de las MIPYME no debemos pensar en estas empresas sólo como sujeto de subsidios y apoyos, sino que en las posibilidades que se abren al modernizar sus operaciones, incorporarse a cadenas de valor, mejorar el acceso a mercados y financiamiento y participar más activamente en el desarrollo económico.</p><p>Nuestra propia experiencia pasada y la de países que han avanzado en el camino del desarrollo, demuestra también que es la cooperación entre el Estado y el sector privado lo que ha permitido acelerar y hacer más sostenible el cambio tecnológico y el desarrollo de industrias de vanguardia. Mientras el Estado debe proteger a las personas frente a contingencias, éste también debe facilitar la renovación de la base productiva, impulsar la innovación y fomentar la competencia para las empresas. La cooperación público-privada es especialmente necesaria para transición verde, que representa una de las grandes oportunidades de desarrollo para Chile.</p></div>
+      </li>
+      <li class="tema" data-id="digital">
+        <div class="tema-cab">
+          <h3>Revolución digital e inteligencia artificial</h3>
+          <blockquote>«Un socialismo con vocación de mayoría no puede ignorar ese futuro o verlo sólo como una amenaza…»</blockquote>
+          <div class="tema-acc">
+            <button type="button" class="t-leer" aria-expanded="false" aria-controls="tx-digital">Leer el tema</button>
+            <button type="button" class="t-prio" aria-pressed="false">Priorizar</button>
+            <button type="button" class="t-sug">Sugerir algo</button>
+          </div>
+        </div>
+        <div class="tema-texto" id="tx-digital" hidden><p>Una pregunta central de cara a la economía de hoy es cómo enfrentar la revolución digital que ya está marcando al mundo y lo seguirá haciendo en los próximos años. Un socialismo con vocación de mayoría no puede ignorar ese futuro o verlo sólo como una amenaza, tratando de impedir que ocurra. Debemos ser capaces de reconocer en ello una oportunidad para elevar la productividad, simplificar procesos, prestar mejores servicios y combatir la alienación propia de las formas tradicionales de trabajo. Esta oportunidad no se va a materializar sola, sin embargo; se requiere identificar qué aplicaciones de la inteligencia artificial tienen mayor capacidad para mejorar las condiciones de vida e impulsarlas con fuerza, cómo generar nuevos espacios y dimensiones de derechos sociales, cómo aplicar la IA al funcionamiento del Estado en beneficio de la comunidad. Debemos asimismo buscar la forma de aprovechar para los chilenos y chilenas la infraestructura digital que se ha ido instalando en nuestro territorio e identificar la forma de que las ganancias de productividad vuelvan a la ciudadanía en la forma de mayores ingresos y menor costo de vida. Por cierto que la IA también requiere un marco regulatorio adecuado, que incluya la transparencia de los algoritmos, la supervisión humana en las decisiones que afecten derechos y pilotos acotados antes de escalar su uso.</p><p>Esto tiene asimismo implicancias para el histórico desafío de superar el capitalismo. La revolución digital está dejando atrás los modos de producción propios de la revolución industrial y la actividad fabril. El poder económico del futuro está basado en la información, los datos, el acceso al conocimiento y los algoritmos. El capitalismo de los siglos XIX y XX va a ser superado por la revolución digital, pero ésta puede llevar a concentrar sus beneficios aún más o bien distribuirse al conjunto de la sociedad, contribuyendo a que ésta rompa sus cadenas y logre emanciparse de las diversas formas de abuso a que ha estado sujeta. Los socialistas debemos luchar por esto último.</p></div>
+      </li>
+      <li class="tema" data-id="estado">
+        <div class="tema-cab">
+          <h3>Estado y educación pública</h3>
+          <blockquote>«Cuidar al Estado significa relevar su vocación de servicio a la ciudadanía…»</blockquote>
+          <div class="tema-acc">
+            <button type="button" class="t-leer" aria-expanded="false" aria-controls="tx-estado">Leer el tema</button>
+            <button type="button" class="t-prio" aria-pressed="false">Priorizar</button>
+            <button type="button" class="t-sug">Sugerir algo</button>
+          </div>
+        </div>
+        <div class="tema-texto" id="tx-estado" hidden><p>Finalmente, un socialismo con vocación de mayoría no debe ver al Estado como una abstracción, una herramienta o un ideal, sino como una organización o una red de organizaciones cuya razón de ser es el servir a la ciudadanía, protegiendo a los más débiles, controlando a los poderosos, garantizando derechos y prestando servicios en favor de los desprotegidos. Para ello requerimos un Estado capaz de movilizar toda su fuerza legal, organizacional y operativa en beneficio de las grandes mayorías. Cuidar al Estado no puede limitarse a una cuestión discursiva ni menos a transformarlo en una fuente de privilegios. Cuidar al Estado significa relevar su vocación de servicio a la ciudadanía, incorporando prácticas, estándares y tecnología, exigiéndole y corrigiéndole cada vez que corresponda. Ello debe lograrse con y no en contra de los funcionarios, con quienes debemos construir una alianza que reivindique, reconozca y estimule el servicio público.</p><p>En ningún campo esta tarea es más importante que en la Educación. Este es el servicio público por antonomasia, desde donde se pueden vencer las tendencias a reproducir las desigualdades. El desarrollar, extender y mejorar la educación pública es una tarea que debemos abordar con sentido de urgencia y con sustancia, buscando desarrollar en los niños y jóvenes las capacidades y competencias necesarias para el mundo de hoy, extendiéndolas desde los primeros años a toda la vida. Hemos gastado demasiado tiempo y recursos en cambios organizativos, financieros o formales, hoy debemos concentrarnos en mejorar la sustancia de la Educación.</p></div>
+      </li>
+      <li class="tema" data-id="futuro">
+        <div class="tema-cab">
+          <h3>Recuperar el futuro</h3>
+          <blockquote>«…devolverle a las chilenas y chilenos la propiedad sobre su futuro…»</blockquote>
+          <div class="tema-acc">
+            <button type="button" class="t-leer" aria-expanded="false" aria-controls="tx-futuro">Leer el tema</button>
+            <button type="button" class="t-prio" aria-pressed="false">Priorizar</button>
+            <button type="button" class="t-sug">Sugerir algo</button>
+          </div>
+        </div>
+        <div class="tema-texto" id="tx-futuro" hidden><p>Quizás lo que mejor grafica la situación actual del pueblo chileno es la sensación de haber perdido el futuro. A pesar del enorme progreso económico y social del país en los últimos 35 años, muchos tienen dudas sobre si vivirán mejor que sus padres o sobre si sus hijos podrán aspirar a superarlos. Cuando se pierde la convicción de que el futuro puede ser mejor también se debilita la motivación para seguir luchando, peor aún si la única perspectiva es hacerlo en soledad.</p><p>El gran desafío actual para el mundo progresista es devolverle a las chilenas y chilenos la propiedad sobre su futuro, revivir la esperanza de un mañana mejor, no como un acto de fe ciega, sino como una convicción surgida de una visión y una agenda concreta sobre cómo ese futuro se puede construir conjuntamente.</p><p>Los socialistas debemos hacer nuestro este desafío, porque está en nuestra historia, nuestras formas de hacer política, en nuestro sentido de propósito. En nuestras propuestas y nuestra acción, los socialistas debemos reflejar esta esencia, convocar y liderar, trabajando para las mayorías y destacando lo que nos diferencia de otras fuerzas políticas: empatizar, desafiar, proponer, ser capaces de hacer, siempre con los valores de la solidaridad, la democracia, las acciones colectivas.</p><p>En otras palabras, se trata de asumir el futuro, recuperar la esperanza para el pueblo, ofrecer un modelo de desarrollo que no requiera de la exclusión ni le tema al cambio tecnológico. Debemos ser un partido sin complejos, con vocación de mayoría, orgulloso de su pasado, pero comprometido con construir el futuro.</p></div>
+      </li>
+    </ol>
+    <details class="corrido">
+      <summary>Leer el documento completo de corrido</summary>
+      <article class="doc" id="doc">
           <h3 id="una-historia-excepcional-un-futuro-por-c">Una historia excepcional, un futuro por construir</h3>
           <p>A lo largo de sus 93 años de existencia, el Partido Socialista de Chile ha formado parte de diversas coaliciones políticas que condujeron los destinos del país. Aunque dichas coaliciones adquirieron diversas formas y sufrieron distintos destinos, en el balance el Partido ha dejado una impronta indeleble en la historia política de Chile. Esto es especialmente cierto desde el retorno a la democracia, donde el Partido Socialista ha sido el más estable –y por qué no decirlo, influyente—en coaliciones que han gobernado el país durante 28 años. Este papel lo ha ejercido no sólo desde responsabilidades en el Ejecutivo, sino también desde el Parlamento, los municipios y los gobiernos regionales.</p>
           <p>La continuidad de la participación del Partido en la vida institucional del país, le ha permitido acumular una experiencia y capacidad de las que otros partidos carecen. Esta continuidad se explica a su vez por una base estable de apoyo y una militancia unida por la historia, los valores y la mística. Usando un término en boga, el PS sustentó su peso, influencia y liderazgo en un sólido nicho político y social.</p>
@@ -284,9 +462,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           </div>
           <p class="autor">Mario Marcel</p>
         </article>
-        <p style="margin-top:20px"><button class="cta ghost" id="btn-doc" type="button">Leer el documento completo</button></p>
-      </div>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -315,6 +491,8 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
             <div class="campo" data-c="milita"><label for="f-milita">¿Militas en el PS? <span class="ayuda">· opcional, no se publica</span></label>
               <select id="f-milita" name="milita"><option value="">Prefiero no responder</option><option>Sí</option><option>No</option></select></div>
           </div>
+          <div class="form-temas" id="form-temas"><b>Tus temas prioritarios</b><div class="chips" id="chips"></div></div>
+          <div class="campo" data-c="sugerencia"><label for="f-sug">¿Qué le agregarías o cambiarías? <span class="ayuda">· opcional</span></label><textarea id="f-sug" name="sugerencia" maxlength="1500"></textarea></div>
           <div class="hp" aria-hidden="true"><label>No llenar <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
           <div class="campo" data-c="consiento">
             <label class="check"><input type="checkbox" id="f-consiento" name="consiento" required><span>Autorizo que se publiquen mi nombre, mi cargo u organización y mi comuna como firmante de esta carta.</span></label>
@@ -368,7 +546,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <aside class="rev" id="rev" aria-label="Revisión de identidad de marca" hidden>
   <header id="rev-h"><b>Identidad de marca</b><span id="rev-tot">Vista previa · vota tu favorita</span></header>
-  <div class="cuerpo">
+  <div class="cuerpo" id="rev-cuerpo">
     <p class="nota-rev">Toca un nombre para ver el sitio con esa marca. Cada persona tiene un voto y puede cambiarlo.</p>
     <div id="ops"></div>
     <p class="nota-rev" id="rev-estado" role="status"></p>
@@ -382,7 +560,7 @@ const CONFIG = {
   SHEET_GID: "0",
   // Google Form que recibe las firmas por detrás. Vacío = modo vista previa (no envía nada).
   FORM_ACTION: "",           // ej.: https://docs.google.com/forms/d/e/XXXX/formResponse
-  ENTRIES: {nombre:"", correo:"", cargo:"", comuna:"", mundo:"", milita:"", consiento:"", contacto:""},
+  ENTRIES: {nombre:"", correo:"", cargo:"", comuna:"", mundo:"", milita:"", consiento:"", contacto:"", temas:"", sugerencia:""},
   SI: "Sí",                  // texto exacto de la opción "Sí" en las preguntas de casilla del formulario
   CONTACTO: "",
   META_PASOS: [100, 250, 500, 1000, 2500, 5000, 10000]
@@ -397,10 +575,37 @@ const RESPALDO = [
 const $ = (s) => document.querySelector(s);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 
-/* Documento plegable */
-const doc = $('#doc'), bd = $('#btn-doc');
-bd.addEventListener('click', () => { const p = doc.classList.toggle('plegado'); bd.textContent = p ? 'Leer el documento completo' : 'Mostrar menos'; if (p) $('#documento').scrollIntoView(); });
-document.querySelectorAll('.indice a').forEach(a => a.addEventListener('click', () => { doc.classList.remove('plegado'); bd.textContent = 'Mostrar menos'; }));
+/* Temas del documento: leer, priorizar (máx. 3) y sugerir */
+const TITULOS = {"nicho": "Nicho o mayoría", "historia": "De dónde venimos", "sujeto": "Un sujeto político más amplio", "abierto": "Un partido abierto", "empatia": "Emociones y empatía", "seguridad": "Seguridad y protección social", "territorio": "Descentralización", "confianza": "Confianza y comunidad", "crecimiento": "Crecimiento, pymes y desarrollo", "digital": "Revolución digital e inteligencia artificial", "estado": "Estado y educación pública", "futuro": "Recuperar el futuro"};
+const PRIO = [];
+function pintarPrio(){
+  document.querySelectorAll('.tema').forEach(li => {
+    const id = li.dataset.id, k = PRIO.indexOf(id), b = li.querySelector('.t-prio');
+    li.classList.toggle('prio', k >= 0); if (k >= 0) li.querySelector('h3').dataset.rank = k + 1;
+    b.setAttribute('aria-pressed', k >= 0 ? 'true' : 'false'); b.textContent = k >= 0 ? 'Prioridad ' + (k + 1) : 'Priorizar';
+  });
+  $('#prio-estado').textContent = PRIO.length ? 'Elegiste ' + PRIO.length + ' de 3 temas prioritarios.' : 'Aún no eliges temas prioritarios.';
+  const ch = $('#chips'); ch.replaceChildren();
+  if (!PRIO.length) ch.append(el('span', 'nota', 'Ninguno todavía. Puedes elegir hasta tres en la sección del documento.'));
+  PRIO.forEach(id => { const c = el('span', 'chip', TITULOS[id] + ' '); const x = el('button', null, '×'); x.type = 'button'; x.setAttribute('aria-label', 'Quitar ' + TITULOS[id]); x.addEventListener('click', () => { PRIO.splice(PRIO.indexOf(id), 1); pintarPrio(); }); c.append(x); ch.append(c); });
+}
+document.querySelectorAll('.tema').forEach(li => {
+  const id = li.dataset.id, tx = li.querySelector('.tema-texto'), bl = li.querySelector('.t-leer');
+  bl.addEventListener('click', () => { const abrir = tx.hidden; tx.hidden = !abrir; bl.setAttribute('aria-expanded', abrir); bl.textContent = abrir ? 'Cerrar' : 'Leer el tema'; });
+  li.querySelector('.t-prio').addEventListener('click', () => {
+    const k = PRIO.indexOf(id);
+    if (k >= 0) PRIO.splice(k, 1);
+    else if (PRIO.length < 3) PRIO.push(id);
+    else { $('#prio-estado').textContent = 'Ya elegiste 3 temas. Quita uno para elegir otro.'; return; }
+    pintarPrio();
+  });
+  li.querySelector('.t-sug').addEventListener('click', () => {
+    const t = $('#f-sug'); const pref = '[' + TITULOS[id] + '] ';
+    if (!t.value.includes(pref)) t.value = (t.value ? t.value.trimEnd() + '\n' : '') + pref;
+    $('#firmar').scrollIntoView(); setTimeout(() => { t.focus(); t.setSelectionRange(t.value.length, t.value.length); }, 400);
+  });
+});
+pintarPrio();
 if (CONFIG.CONTACTO) $('#contacto').textContent = CONFIG.CONTACTO;
 
 /* Formulario nativo */
@@ -435,6 +640,7 @@ form.addEventListener('submit', async e => {
     const put = (k, x) => { if (E[k] && x) p.append(E[k], x); };
     put('nombre', v('nombre')); put('correo', v('correo')); put('cargo', v('cargo')); put('comuna', v('comuna'));
     put('mundo', v('mundo')); put('milita', v('milita'));
+    put('sugerencia', v('sugerencia')); if (E.temas) PRIO.forEach(id => p.append(E.temas, TITULOS[id]));
     put('consiento', CONFIG.SI); if (form.elements.contacto.checked) put('contacto', CONFIG.SI);
     try { await fetch(CONFIG.FORM_ACTION, {method: 'POST', mode: 'no-cors', body: p}); }
     catch (err) { b.disabled = false; estado.textContent = 'No pudimos enviar tu firma. Revisa tu conexión e inténtalo de nuevo.'; return; }
@@ -543,12 +749,16 @@ function pintarOps(){
 async function votar(id){
   if (!db || !uid || miVoto === id) return;
   const prev = miVoto; miVoto = id; pintarOps(); $('#rev-estado').textContent = 'Guardando tu voto…';
-  try { await db.doc('votos/' + uid).set({marca: id, at: new Date().toISOString()}); $('#rev-estado').textContent = 'Voto guardado.'; }
+  try { await db.doc('votos/' + uid).set({marca: id, at: new Date().toISOString()}); $('#rev-estado').textContent = 'Voto guardado.'; setTimeout(() => window.cerrarMarca && window.cerrarMarca(), 900); }
   catch (e) { miVoto = prev; pintarOps(); $('#rev-estado').textContent = 'No se pudo guardar el voto.'; }
 }
 if (REVISION) {
-  const rev = $('#rev'); rev.hidden = false; if (window.innerWidth < 700) rev.classList.add('cerrado');
-  $('#rev-h').addEventListener('click', () => rev.classList.toggle('cerrado'));
+  const rev = $('#rev'), mb = $('#marca-btn'); rev.hidden = false; mb.hidden = false;
+  const abrir = (si) => { rev.classList.toggle('abierto', si); mb.setAttribute('aria-expanded', si ? 'true' : 'false'); };
+  window.cerrarMarca = () => abrir(false);
+  mb.addEventListener('click', e => { e.stopPropagation(); abrir(!rev.classList.contains('abierto')); });
+  document.addEventListener('click', e => { if (!rev.contains(e.target) && e.target !== mb) abrir(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') abrir(false); });
   aplicarMarca('fuerza');
   $('#rev-estado').textContent = 'Conectando la votación…';
   (async () => {
