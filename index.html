@@ -469,6 +469,11 @@ const CONFIG = {
   META_PASOS: [100, 250, 500, 1000, 2500, 5000, 10000]
 };
 const RESPALDO = [
+  {nombre:"Mario Marcel", cargo_organizacion:"Economista, ex ministro de Hacienda", comuna_region:"", mundo:"Ex autoridades", tipo:"Fundador"},
+  {nombre:"Ricardo Montero", cargo_organizacion:"", comuna_region:"", mundo:"Núcleo promotor", tipo:"Fundador"},
+  {nombre:"Andrés Smith", cargo_organizacion:"Ex asesor del Ministerio de Hacienda", comuna_region:"", mundo:"Núcleo promotor", tipo:"Fundador"},
+  {nombre:"Juan Pablo Castro", cargo_organizacion:"", comuna_region:"", mundo:"Núcleo promotor", tipo:"Fundador"},
+  {nombre:"Tomás Laibe", cargo_organizacion:"Ex convencional constituyente por Aysén", comuna_region:"", mundo:"Núcleo promotor", tipo:"Fundador"},
   {nombre:"Silvia Silva", cargo_organizacion:"Ajunji – CUT", comuna_region:"", mundo:"Sindical", tipo:"Fundador"},
   {nombre:"Lautaro Videla", cargo_organizacion:"Unapyme", comuna_region:"", mundo:"Productivo", tipo:"Fundador"},
   {nombre:"Paola Morales", cargo_organizacion:"Asof", comuna_region:"", mundo:"Productivo", tipo:"Fundador"},
@@ -586,7 +591,7 @@ let DATA = [];
 const esFund = r => /fundador/i.test(r.tipo || '');
 function pintar() {
   const fs = DATA.filter(r => r.nombre), fund = fs.filter(esFund);
-  const pm = {}; fs.forEach(r => { const m = r.mundo || 'Otros'; pm[m] = (pm[m] || 0) + 1; });
+  const pm = {}; fs.forEach(r => { const m = r.mundo || 'Otros'; if (m === 'Núcleo promotor') return; pm[m] = (pm[m] || 0) + 1; });
   $('#c-total').textContent = fs.length.toLocaleString('es-CL');
   $('#c-fund').textContent = fund.length.toLocaleString('es-CL');
   $('#c-mundos').textContent = Object.keys(pm).length;
