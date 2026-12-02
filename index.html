@@ -224,8 +224,7 @@ textarea:focus{border-color:var(--slate);outline:none}
       <div>
         <h2>Quiénes la impulsan</h2>
         <p class="aviso">No hablamos en nombre del Partido Socialista. Somos personas que nos reconocemos en la tradición del socialismo chileno, militemos o no.</p>
-        <ul class="peek" id="peek"></ul>
-        <a class="peek-mas" href="#firmantes" id="peek-mas">Ver todos los adherentes →</a>
+        <a class="peek-mas" href="#firmantes" id="peek-mas">Ver quiénes adhieren →</a>
       </div>
     </div>
   </div>
@@ -552,15 +551,7 @@ function pintar() {
   $('#c-total').textContent = fs.length.toLocaleString('es-CL');
   $('#c-fund').textContent = fund.length.toLocaleString('es-CL');
 
-  listar(); pintarPeek(fs);
-}
-function pintarPeek(fs){
-  const peso = r => (r.mundo === 'Ex autoridades' ? 2 : r.mundo === 'Núcleo promotor' ? 1 : 0);
-  const imp = fs.filter(esFund).map((r, i) => [r, i]).sort((a, b) => peso(a[0]) - peso(b[0]) || a[1] - b[1]).map(x => x[0]);
-  const base = imp.length ? imp : fs, mostrar = base.slice(0, 6), ul = $('#peek'); ul.replaceChildren();
-  mostrar.forEach(r => { const li = el('li'); li.append(el('b', null, r.nombre), document.createTextNode(r.cargo_organizacion || '')); ul.append(li); });
-  const resto = fs.length - mostrar.length;
-  $('#peek-mas').textContent = resto > 0 ? 'Y ' + resto.toLocaleString('es-CL') + ' más · ver todos los adherentes →' : 'Ver todos los adherentes →';
+  listar();
 }
 function listar() {
   const q = $('#q').value.trim().toLowerCase();
