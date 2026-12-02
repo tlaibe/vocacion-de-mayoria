@@ -56,7 +56,7 @@ a{color:var(--rojo)}
 #dots span.f{background:var(--slate)}
 .leyenda{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-top:12px}
 .leyenda b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);margin-top:16px}
+.cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);margin-top:16px}
 .cifras div{padding:12px 12px 0 0;font-size:13px;color:var(--sub)}
 .cifras div+div{padding-left:14px;border-left:1px solid var(--rule)}
 .cifras strong{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.4vw,36px);color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
@@ -111,10 +111,6 @@ input:focus,select:focus{border-color:var(--slate);outline:none;box-shadow:0 0 0
 .datos ul{padding-left:18px;margin:8px 0 0}
 .datos li{margin-bottom:6px}
 /* firmantes */
-.mundos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--ink);margin-bottom:28px}
-.mundo{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
-.mundo strong{font-family:var(--serif);font-size:30px;font-weight:600;display:block;line-height:1.1}
-.mundo span{font-size:14px;color:var(--sub)}
 .barra{height:5px;background:var(--dotoff);margin-top:8px}
 .barra i{display:block;height:100%;background:var(--slate)}
 .filtros{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px}
@@ -211,7 +207,6 @@ textarea:focus{border-color:var(--slate);outline:none}
         <div class="cifras">
           <div><strong id="c-total">—</strong>adhesiones</div>
           <div><strong id="c-fund">—</strong>impulsores</div>
-          <div><strong id="c-mundos">—</strong>mundos</div>
         </div>
       </figure>
     </div>
@@ -228,7 +223,7 @@ textarea:focus{border-color:var(--slate);outline:none}
       </div>
       <div>
         <h2>Quiénes la impulsan</h2>
-        <p class="aviso">No hablamos en nombre del Partido Socialista. Somos parte de su familia política y cultural, y queremos que esta reflexión llegue también a quienes comparten esa tradición más allá de sus filas.</p>
+        <p class="aviso">No hablamos en nombre del Partido Socialista. Somos personas que nos reconocemos en la tradición del socialismo chileno, militemos o no.</p>
         <ul class="peek" id="peek"></ul>
         <a class="peek-mas" href="#firmantes" id="peek-mas">Ver todos los adherentes →</a>
       </div>
@@ -350,13 +345,7 @@ textarea:focus{border-color:var(--slate);outline:none}
             <div class="campo" data-c="cargo"><label for="f-cargo">Cargo u organización</label><input id="f-cargo" name="cargo" type="text" autocomplete="organization-title" required placeholder="Ej.: Dirigenta sindical, Unapyme"><div class="err">Cuéntanos tu cargo u organización.</div></div>
             <div class="campo" data-c="comuna"><label for="f-comuna">Comuna o región</label><input id="f-comuna" name="comuna" type="text" autocomplete="address-level2" required><div class="err">Indica tu comuna o región.</div></div>
           </div>
-          <div class="dos">
-            <div class="campo" data-c="mundo"><label for="f-mundo-in">¿Desde qué mundo participas?</label>
-              <select id="f-mundo-in" name="mundo" required>
-                <option value="">Elige una opción</option>
-                <option>Sindical</option><option>Productivo o pymes</option><option>Academia</option><option>Jóvenes</option>
-                <option>Organizaciones sociales o de mujeres</option><option>Partido o autoridades</option><option>Otro</option>
-              </select><div class="err">Elige una opción.</div></div>
+          <div>
             <div class="campo" data-c="milita"><label for="f-milita">¿Militas en el PS? <span class="ayuda">· opcional, no se publica</span></label>
               <select id="f-milita" name="milita"><option value="">Prefiero no responder</option><option>Sí</option><option>No</option></select></div>
           </div>
@@ -395,11 +384,9 @@ textarea:focus{border-color:var(--slate);outline:none}
 <section class="band" id="firmantes">
   <div class="w">
     <h2>Quiénes adhieren</h2>
-    <p class="lede">Personas de distintos mundos —sindical, productivo, académico, juvenil, territorial— que comparten la convicción de un socialismo con vocación de mayoría.</p>
-    <div class="mundos" id="mundos"></div>
+    <p class="lede">Personas que comparten la convicción de un socialismo con vocación de mayoría.</p>
     <div class="filtros">
       <input id="q" type="search" placeholder="Buscar por nombre u organización" aria-label="Buscar adherente">
-      <select id="f-mundo" aria-label="Filtrar por mundo"><option value="">Todos los mundos</option></select>
     </div>
     <div id="lista"></div>
   </div>
@@ -507,8 +494,7 @@ const reglas = {
   nombre: v => v.trim().split(/\s+/).length >= 2,
   correo: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
   cargo: v => v.trim().length >= 2,
-  comuna: v => v.trim().length >= 2,
-  mundo: v => !!v
+  comuna: v => v.trim().length >= 2
 };
 function validar() {
   let ok = true, primero = null;
@@ -532,7 +518,7 @@ form.addEventListener('submit', async e => {
     const p = new URLSearchParams(), E = CONFIG.ENTRIES;
     const put = (k, x) => { if (E[k] && x) p.append(E[k], x); };
     put('nombre', v('nombre')); put('correo', v('correo')); put('cargo', v('cargo')); put('comuna', v('comuna'));
-    put('mundo', v('mundo')); put('milita', v('milita'));
+    put('milita', v('milita'));
     put('sugerencia', v('sugerencia')); if (E.temas) PRIO.forEach(id => p.append(E.temas, TITULOS[id]));
     put('consiento', CONFIG.SI); if (form.elements.contacto.checked) put('contacto', CONFIG.SI);
     try { await fetch(CONFIG.FORM_ACTION, {method: 'POST', mode: 'no-cors', body: p}); }
@@ -563,35 +549,27 @@ let DATA = [];
 const esFund = r => /fundador/i.test(r.tipo || '');
 function pintar() {
   const fs = DATA.filter(r => r.nombre), fund = fs.filter(esFund);
-  const pm = {}; fs.forEach(r => { const m = r.mundo || 'Otros'; if (m === 'Núcleo promotor') return; pm[m] = (pm[m] || 0) + 1; });
   $('#c-total').textContent = fs.length.toLocaleString('es-CL');
   $('#c-fund').textContent = fund.length.toLocaleString('es-CL');
-  $('#c-mundos').textContent = Object.keys(pm).length;
   const meta = CONFIG.META_PASOS.find(m => m > fs.length) || Math.ceil((fs.length + 1) / 1000) * 1000;
   $('#meta').textContent = meta.toLocaleString('es-CL');
   const N = 100, por = meta / N, dots = $('#dots'); dots.replaceChildren();
   const llenos = Math.min(N, Math.ceil(fs.length / por)), azules = Math.min(llenos, Math.ceil(fund.length / por));
   for (let i = 0; i < N; i++) { const s = el('span'); if (i < azules) s.className = 'f'; else if (i < llenos) s.className = 'on'; dots.append(s); }
   dots.setAttribute('aria-label', fs.length + ' adhesiones de una meta de ' + meta);
-  const mx = Math.max(1, ...Object.values(pm)), cm = $('#mundos'); cm.replaceChildren();
-  const sel = $('#f-mundo'), prev = sel.value; sel.replaceChildren(new Option('Todos los mundos', ''));
-  Object.entries(pm).sort((a, b) => b[1] - a[1]).forEach(([m, n]) => {
-    const d = el('div', 'mundo'); d.append(el('strong', null, n), el('span', null, m));
-    const b = el('div', 'barra'), i = el('i'); i.style.width = (n / mx * 100) + '%'; b.append(i); d.append(b); cm.append(d);
-    sel.append(new Option(m, m)); });
-  sel.value = prev; listar(); pintarPeek(fs);
+  listar(); pintarPeek(fs);
 }
 function pintarPeek(fs){
   const peso = r => (r.mundo === 'Ex autoridades' ? 2 : r.mundo === 'Núcleo promotor' ? 1 : 0);
   const imp = fs.filter(esFund).map((r, i) => [r, i]).sort((a, b) => peso(a[0]) - peso(b[0]) || a[1] - b[1]).map(x => x[0]);
   const base = imp.length ? imp : fs, mostrar = base.slice(0, 6), ul = $('#peek'); ul.replaceChildren();
-  mostrar.forEach(r => { const li = el('li'); li.append(el('b', null, r.nombre), document.createTextNode(r.cargo_organizacion || r.mundo || '')); ul.append(li); });
+  mostrar.forEach(r => { const li = el('li'); li.append(el('b', null, r.nombre), document.createTextNode(r.cargo_organizacion || '')); ul.append(li); });
   const resto = fs.length - mostrar.length;
   $('#peek-mas').textContent = resto > 0 ? 'Y ' + resto.toLocaleString('es-CL') + ' más · ver todos los adherentes →' : 'Ver todos los adherentes →';
 }
 function listar() {
-  const q = $('#q').value.trim().toLowerCase(), m = $('#f-mundo').value;
-  const f = DATA.filter(r => r.nombre && (!m || (r.mundo || 'Otros') === m) && (!q || (r.nombre + ' ' + (r.cargo_organizacion||'') + ' ' + (r.comuna_region||'')).toLowerCase().includes(q)));
+  const q = $('#q').value.trim().toLowerCase();
+  const f = DATA.filter(r => r.nombre && (!q || (r.nombre + ' ' + (r.cargo_organizacion||'') + ' ' + (r.comuna_region||'')).toLowerCase().includes(q)));
   const cont = $('#lista'); cont.replaceChildren(); let algo = false;
   [['Impulsores', f.filter(esFund)], ['Adherentes', f.filter(r => !esFund(r))]].forEach(([t, arr]) => {
     if (!arr.length) return; algo = true;
@@ -603,7 +581,7 @@ function listar() {
     tb.append(body); cont.append(tb); });
   if (!algo) cont.append(el('p', 'vacio', 'No hay adherentes que coincidan con la búsqueda.'));
 }
-$('#q').addEventListener('input', listar); $('#f-mundo').addEventListener('change', listar);
+$('#q').addEventListener('input', listar);
 async function cargar() {
   try {
     const u = 'https://docs.google.com/spreadsheets/d/' + CONFIG.SHEET_ID + '/gviz/tq?tqx=out:csv&gid=' + CONFIG.SHEET_GID + '&t=' + Date.now();
