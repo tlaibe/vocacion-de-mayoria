@@ -47,6 +47,12 @@ a{color:var(--rojo)}
 @media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
 .bajada{font-size:clamp(17px,1.8vw,20px);color:var(--sub);margin:0 0 28px;max-width:36em}
 .acc{display:flex;gap:12px;flex-wrap:wrap}
+.numeros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:3px solid var(--ink)}
+.num{padding:18px 16px 4px 0}
+.num+.num{padding-left:24px;border-left:1px solid var(--rule)}
+.num strong{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(64px,9vw,120px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.num+.num strong{color:var(--rojo)}
+.num span{display:block;margin-top:10px;font-size:16px;color:var(--sub)}
 .chart{border-top:3px solid var(--ink);padding-top:14px}
 .chart-t{font-family:var(--serif);font-weight:600;font-size:19px;margin:0 0 2px}
 .chart-s{color:var(--sub);font-size:14px;margin:0 0 14px}
@@ -199,16 +205,10 @@ textarea:focus{border-color:var(--slate);outline:none}
           <a class="cta ghost" href="#documento">Leer el documento</a>
         </div>
       </div>
-      <figure class="chart" style="margin:0" aria-labelledby="chart-t">
-        <p class="chart-t" id="chart-t">Una mayoría se construye de a uno</p>
-        <p class="chart-s">Cada punto es una persona que adhirió. Próxima meta: <span id="meta">100</span> adhesiones.</p>
-        <div id="dots" role="img" aria-label="Adhesiones reunidas hacia la próxima meta"></div>
-        <div class="leyenda"><span><b style="background:var(--slate)"></b>Impulsores</span><span><b style="background:var(--rojo)"></b>Adhesiones</span></div>
-        <div class="cifras">
-          <div><strong id="c-total">—</strong>adhesiones</div>
-          <div><strong id="c-fund">—</strong>impulsores</div>
-        </div>
-      </figure>
+      <div class="numeros" aria-label="Estado de la convocatoria">
+        <div class="num"><strong id="c-fund">—</strong><span>impulsores</span></div>
+        <div class="num"><strong id="c-total">—</strong><span>adhesiones</span></div>
+      </div>
     </div>
   </div>
 </header>
@@ -551,12 +551,7 @@ function pintar() {
   const fs = DATA.filter(r => r.nombre), fund = fs.filter(esFund);
   $('#c-total').textContent = fs.length.toLocaleString('es-CL');
   $('#c-fund').textContent = fund.length.toLocaleString('es-CL');
-  const meta = CONFIG.META_PASOS.find(m => m > fs.length) || Math.ceil((fs.length + 1) / 1000) * 1000;
-  $('#meta').textContent = meta.toLocaleString('es-CL');
-  const N = 100, por = meta / N, dots = $('#dots'); dots.replaceChildren();
-  const llenos = Math.min(N, Math.ceil(fs.length / por)), azules = Math.min(llenos, Math.ceil(fund.length / por));
-  for (let i = 0; i < N; i++) { const s = el('span'); if (i < azules) s.className = 'f'; else if (i < llenos) s.className = 'on'; dots.append(s); }
-  dots.setAttribute('aria-label', fs.length + ' adhesiones de una meta de ' + meta);
+
   listar(); pintarPeek(fs);
 }
 function pintarPeek(fs){
