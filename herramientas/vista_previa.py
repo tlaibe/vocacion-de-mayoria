@@ -17,5 +17,10 @@ s = rep(s, '<span>Fuerza de Mayoría · Convocatoria', '<span><span class="brand
 s = rep(s, '<a class="cta" href="#firmar">Adherir</a>', btn + '<a class="cta" href="#firmar">Adherir</a>')
 s = rep(s, '<script>\n{', aside + '<script>\n{')
 i = s.rindex('}\n</script>'); s = s[:i] + js + s[i:]
+# En claude.ai la página no puede enviar a Google: la vista previa no envía y lo dice.
+import re
+s = re.sub(r'FORM_ACTION: "[^"]*"', 'FORM_ACTION: ""', s, count=1)
+s = s.replace("'Versión beta: el formulario todavía no está conectado, así que esta adhesión no se guardó.'",
+              "'Esta es la vista previa del equipo: aquí la adhesión no se guarda. Para adherir de verdad, usa el sitio público: https://tlaibe.github.io/fuerza-de-mayoria/'")
 open(out, 'w', encoding='utf-8').write(s)
 print('ok')
