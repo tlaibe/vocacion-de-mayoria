@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuerza de Mayoría · Convocatoria programática (beta)</title>
+<meta name="description" content="Por un Partido Socialista con vocación de mayoría. Una reflexión programática desde el socialismo y el progresismo. Lee la propuesta, adhiere y participa.">
+<meta property="og:title" content="Fuerza de Mayoría · Convocatoria programática">
+<meta property="og:description" content="Una reflexión programática desde el socialismo y el progresismo. Lee la propuesta, adhiere y participa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#10191e); --ink:light-dark(#121212,#eef2f4); --sub:light-dark(#4d5358,#a9b4ba);
+  --rojo:light-dark(#d0101f,#ff4d55); --rojo-h:light-dark(#a50c18,#ff7076);
+  --slate:light-dark(#2e6f8e,#7fb6d1); --panel:light-dark(#e3ecf0,#18262e); --rule:light-dark(#d5dde1,#2a3a43);
+  --dotoff:light-dark(#dbe4e8,#22323b); --field:light-dark(#ffffff,#0c1418);
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif; --sans:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip}
+a{color:var(--rojo)}
+.w{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--serif);font-weight:600;font-size:20px;white-space:nowrap}
+.logo i{width:12px;height:28px;background:var(--rojo);display:block}
+.beta{font:700 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--slate);border:1.5px solid var(--slate);border-radius:3px;padding:1px 6px}
+.links{display:flex;gap:24px;align-items:center}
+.links a{color:var(--ink);text-decoration:none;font-size:15px}
+.links a:hover{color:var(--rojo)}
+@media(max-width:760px){.links a:not(.cta){display:none}}
+.aviso-beta{background:var(--panel);font-size:13.5px;color:var(--sub);text-align:center;padding:7px 18px}
+.cta{background:var(--rojo);color:#fff!important;padding:11px 22px;border-radius:4px;font-weight:600;text-decoration:none;border:0;font:600 15px var(--sans);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.cta:hover{background:var(--rojo-h)}
+.cta.ghost{background:transparent;color:var(--ink)!important;border:1.5px solid var(--ink)}
+.cta.ghost:hover{background:var(--ink);color:var(--bg)!important}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+/* hero */
+.hero{padding:clamp(36px,6vw,76px) 0 clamp(36px,5vw,64px);border-bottom:1px solid var(--rule)}
+.tab{display:inline-block;background:var(--rojo);color:#fff;font-weight:600;font-size:14px;padding:5px 12px;margin-bottom:22px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5.2vw,58px);line-height:1.05;margin:0 0 20px;text-wrap:balance;max-width:20ch}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:end}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.bajada{font-size:clamp(17px,1.8vw,20px);color:var(--sub);margin:0 0 28px;max-width:36em}
+.acc{display:flex;gap:12px;flex-wrap:wrap}
+.chart{border-top:3px solid var(--ink);padding-top:14px}
+.chart-t{font-family:var(--serif);font-weight:600;font-size:19px;margin:0 0 2px}
+.chart-s{color:var(--sub);font-size:14px;margin:0 0 14px}
+#dots{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px}
+#dots span{aspect-ratio:1;border-radius:50%;background:var(--dotoff);transition:background .4s}
+#dots span.on{background:var(--rojo)}
+#dots span.f{background:var(--slate)}
+.leyenda{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-top:12px}
+.leyenda b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);margin-top:16px}
+.cifras div{padding:12px 12px 0 0;font-size:13px;color:var(--sub)}
+.cifras div+div{padding-left:14px;border-left:1px solid var(--rule)}
+.cifras strong{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.4vw,36px);color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
+/* secciones */
+.band{padding:clamp(40px,6vw,80px) 0;border-bottom:1px solid var(--rule)}
+.band.tinted{background:var(--panel)}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
+.lede{color:var(--sub);max-width:42em;margin:0 0 28px}
+.pregunta{font-family:var(--serif);font-size:clamp(22px,2.8vw,30px);line-height:1.3;margin:8px 0 36px;max-width:30em}
+.pregunta::before{content:"";display:block;width:56px;height:3px;background:var(--rojo);margin-bottom:16px}
+.ejes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+@media(max-width:900px){.ejes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ejes{grid-template-columns:minmax(0,1fr)}}
+.eje{padding:18px 20px 6px 0}
+.eje+.eje{padding-left:20px;border-left:1px solid var(--rule)}
+@media(max-width:900px){.eje:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:520px){.eje,.eje+.eje{padding-left:0;border-left:0;border-bottom:1px solid var(--rule)}}
+.eje h3{font-family:var(--serif);font-weight:600;font-size:19px;margin:0 0 6px}
+.eje p{margin:0;color:var(--sub);font-size:15px}
+/* documento */
+.doc{max-width:720px}
+.doc h3{font-family:var(--serif);font-weight:600;font-size:23px;margin:36px 0 10px}
+.doc h3:first-child{margin-top:4px}
+.doc p{font-family:var(--serif);font-size:19px;line-height:1.72;margin:0 0 18px}
+.doc .autor{font-family:var(--sans);font-size:15px;color:var(--sub);margin-top:28px;border-top:1px solid var(--rule);padding-top:14px}
+/* firmar */
+.firmar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:860px){.firmar{grid-template-columns:minmax(0,1fr)}}
+form{max-width:620px}
+.campo{margin-bottom:18px}
+.campo label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.campo .ayuda{font-weight:400;color:var(--sub);font-size:13.5px}
+input[type=text],input[type=email],input[type=search],select{width:100%;font:16px var(--sans);padding:12px 14px;border:1.5px solid var(--rule);border-radius:4px;background:var(--field);color:var(--ink);min-height:48px}
+input:focus,select:focus{border-color:var(--slate);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--slate) 25%,transparent)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:560px){.dos{grid-template-columns:minmax(0,1fr)}}
+.check{display:flex;gap:12px;align-items:flex-start;margin:10px 0;font-size:15px;cursor:pointer}
+.campo label.check{display:flex;font-weight:400;margin:10px 0}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--rojo);flex:none}
+.err{color:var(--rojo);font-size:13.5px;margin-top:4px;display:none}
+.campo.mal .err{display:block}
+.campo.mal input,.campo.mal select{border-color:var(--rojo)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.enviar{margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.nota{font-size:13.5px;color:var(--sub)}
+.ok{display:none;border-top:3px solid var(--rojo);padding-top:18px;max-width:620px}
+.ok h3{font-family:var(--serif);font-size:26px;margin:0 0 8px}
+.ok p{color:var(--sub);margin:0 0 16px}
+.compartir{display:flex;gap:10px;flex-wrap:wrap}
+.datos{font-size:14.5px;color:var(--sub);border-top:3px solid var(--ink);padding-top:14px}
+.datos h3{font-family:var(--serif);color:var(--ink);font-size:19px;margin:0 0 8px}
+.datos ul{padding-left:18px;margin:8px 0 0}
+.datos li{margin-bottom:6px}
+/* firmantes */
+.mundos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--ink);margin-bottom:28px}
+.mundo{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.mundo strong{font-family:var(--serif);font-size:30px;font-weight:600;display:block;line-height:1.1}
+.mundo span{font-size:14px;color:var(--sub)}
+.barra{height:5px;background:var(--dotoff);margin-top:8px}
+.barra i{display:block;height:100%;background:var(--slate)}
+.filtros{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.filtros input,.filtros select{width:auto;min-width:220px}
+.grupo{font-weight:700;font-size:14px;color:var(--rojo);margin:26px 0 8px}
+.tabla{width:100%;border-collapse:collapse;font-size:15px}
+.tabla th{text-align:left;font-size:13px;color:var(--sub);font-weight:600;border-bottom:1px solid var(--ink);padding:8px 10px 8px 0}
+.tabla td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+.tabla td:first-child{font-weight:600}
+@media(max-width:600px){.tabla thead{display:none}.tabla tr{display:grid;padding:10px 0;border-bottom:1px solid var(--rule)}.tabla td{border:0;padding:2px 0}.tabla td:empty{display:none}.tabla td+td{color:var(--sub);font-size:14px}}
+.vacio{color:var(--sub);font-style:italic}
+footer{padding:36px 0 56px;font-size:14px;color:var(--sub)}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ctx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);border-top:1px solid var(--ink);padding-top:22px}
+@media(max-width:820px){.ctx{grid-template-columns:minmax(0,1fr)}}
+.ctx h2{font-size:clamp(24px,2.8vw,30px)}
+.ctx p{margin:0 0 12px;max-width:36em;color:var(--sub)}
+.ctx p:first-of-type{color:var(--ink)}
+.aviso-pie{flex-basis:100%;font-size:13px}
+.ctx p.aviso{font-size:14.5px;color:var(--sub);border-left:3px solid var(--rojo);padding-left:12px}
+.peek{list-style:none;margin:16px 0 10px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;border-top:1px solid var(--rule)}
+@media(max-width:520px){.peek{grid-template-columns:minmax(0,1fr)}}
+.peek li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--sub);line-height:1.35}
+.peek li b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.peek-mas{font-weight:600;text-decoration:none;font-size:15px}
+/* temas del documento: nube */
+.doc-barra{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.prio-estado{font-size:14px;color:var(--sub)}
+.nube{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 22px;padding:clamp(24px,4vw,44px) 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);max-width:980px;margin:16px auto 0}
+.palabra{all:unset;cursor:pointer;font-family:var(--serif);font-weight:600;font-size:clamp(17px,calc(var(--s)*.9),var(--s));line-height:1.15;color:var(--slate);padding:4px 2px;border-bottom:3px solid transparent;transition:color .15s,border-color .15s;text-align:center}
+.palabra:nth-child(3n){color:var(--ink)}
+.palabra:hover{color:var(--rojo)}
+.palabra:focus-visible{outline:3px solid var(--slate);outline-offset:3px}
+.palabra[aria-expanded=true]{color:var(--rojo);border-bottom-color:var(--rojo)}
+.palabra.prio{color:var(--rojo)}
+.palabra.prio::after{content:attr(data-rank);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--rojo);color:#fff;font:700 12px var(--sans);margin-left:6px;vertical-align:super}
+.tema-panel{max-width:760px;margin:28px auto 0;background:var(--bg);padding:clamp(20px,4vw,36px);border-top:3px solid var(--rojo)}
+.tema-panel h3{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3vw,30px);margin:0 0 10px}
+.tema-panel blockquote{margin:0 0 18px;font-family:var(--serif);font-size:20px;line-height:1.45;color:var(--sub)}
+.tp-texto p{font-family:var(--serif);font-size:18px;line-height:1.7;margin:0 0 14px}
+.tp-texto.corto p:nth-child(n+2){display:none}
+.tp-mas{all:unset;cursor:pointer;font-weight:600;color:var(--slate);padding:6px 0;min-height:36px}
+.tp-mas:hover{color:var(--rojo)}
+.tp-acc{display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+.tp-prio{font:600 14.5px var(--sans);border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:42px}
+.tp-prio[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.tp-sug{font-weight:600;text-decoration:none}
+.corrido{margin-top:28px}
+.corrido summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.corrido .doc{margin-top:12px}
+.form-temas{margin:4px 0 18px;padding:14px 16px;background:var(--panel);font-size:14.5px}
+.form-temas b{display:block;margin-bottom:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:4px 6px 4px 12px;font-size:13.5px}
+.chip button{all:unset;cursor:pointer;width:22px;height:22px;display:grid;place-items:center;border-radius:50%}
+.chip button:hover{background:var(--panel)}
+textarea{width:100%;font:16px/1.5 var(--sans);padding:12px 14px;border:1.5px solid var(--rule);border-radius:4px;background:var(--field);color:var(--ink);min-height:96px;resize:vertical}
+textarea:focus{border-color:var(--slate);outline:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#dots span{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Principal">
+  <div class="w">
+    <a class="logo" href="#inicio"><i aria-hidden="true"></i><span>Fuerza de Mayoría</span><span class="beta">Beta</span></a>
+    <div class="links">
+      <a href="#carta">La propuesta</a>
+      <a href="#documento">Temas</a>
+      <a href="#firmantes">Adherentes</a>
+      <a class="cta" href="#firmar">Adherir</a>
+    </div>
+  </div>
+</nav>
+<p class="aviso-beta">Versión beta en revisión: el formulario de adhesión aún no está conectado.</p>
+
+<header class="hero" id="inicio">
+  <div class="w">
+    <span class="tab">Convocatoria programática</span>
+    <div class="hero-grid">
+      <div>
+        <h1>Por un Partido Socialista con vocación de mayoría</h1>
+        <p class="bajada">Una reflexión programática desde el socialismo y el progresismo: crecer, proteger y distribuir el futuro para las grandes mayorías. Adhiere y participa en su desarrollo.</p>
+        <div class="acc">
+          <a class="cta" href="#firmar">Adherir y participar</a>
+          <a class="cta ghost" href="#documento">Leer el documento</a>
+        </div>
+      </div>
+      <figure class="chart" style="margin:0" aria-labelledby="chart-t">
+        <p class="chart-t" id="chart-t">Una mayoría se construye de a uno</p>
+        <p class="chart-s">Cada punto es una persona que adhirió. Próxima meta: <span id="meta">100</span> adhesiones.</p>
+        <div id="dots" role="img" aria-label="Adhesiones reunidas hacia la próxima meta"></div>
+        <div class="leyenda"><span><b style="background:var(--slate)"></b>Impulsores</span><span><b style="background:var(--rojo)"></b>Adhesiones</span></div>
+        <div class="cifras">
+          <div><strong id="c-total">—</strong>adhesiones</div>
+          <div><strong id="c-fund">—</strong>impulsores</div>
+          <div><strong id="c-mundos">—</strong>mundos</div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="contexto">
+  <div class="w">
+    <div class="ctx">
+      <div>
+        <h2>De dónde surge</h2>
+        <p>Durante 2026 el Partido Socialista de Chile desarrolla su Conferencia Nacional de Programa Ideológico «Eugenio González Rojas»: un espacio de reflexión, no resolutivo, que prepara su próximo Congreso y busca actualizar el proyecto socialista frente a los desafíos del país.</p>
+        <p>Como aporte a ese debate, Mario Marcel propuso la reflexión «Por un Partido Socialista con vocación de mayoría», que hoy hacemos nuestra un grupo diverso de socialistas y progresistas. Esta convocatoria nace para respaldarla, sumar nuevas voces que la enriquezcan y llevarla más allá de las instancias formales del partido.</p>
+      </div>
+      <div>
+        <h2>Quiénes la impulsan</h2>
+        <p class="aviso">No hablamos en nombre del Partido Socialista. Somos personas que nos reconocemos en la tradición del socialismo chileno, militemos o no, desde el mundo sindical, las pymes, la academia, los jóvenes y los territorios.</p>
+        <ul class="peek" id="peek"></ul>
+        <a class="peek-mas" href="#firmantes" id="peek-mas">Ver todos los adherentes →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="carta">
+  <div class="w">
+    <h2>La pregunta que nos convoca</h2>
+    <p class="lede">El Partido Socialista ha sido parte central de las coaliciones que han gobernado Chile desde el retorno a la democracia. Pero los cambios en el país, la ampliación del electorado y la fragmentación de la política nos obligan a preguntarnos qué queremos ser.</p>
+    <blockquote class="pregunta" style="margin-left:0">¿Queremos seguir siendo un partido de nicho, dentro de coaliciones lideradas por otros, o queremos transformarnos en un partido con vocación de mayoría?</blockquote>
+    <div class="ejes">
+      <div class="eje"><h3>Seguridad frente a la incertidumbre</h3><p>Una agenda de protección social donde el Estado movilice todos sus recursos para proteger las libertades y oportunidades de las personas.</p></div>
+      <div class="eje"><h3>Confianza y comunidad</h3><p>Vencer la desconfianza que aísla a las personas, con espacios y servicios donde se viva la comunidad, y una descentralización real del poder.</p></div>
+      <div class="eje"><h3>Crecimiento con sello propio</h3><p>Liberar el potencial productivo que hoy se pierde por exclusiones y abusos: mujeres, informalidad, pymes, regiones y transición verde.</p></div>
+      <div class="eje"><h3>Un futuro digital para todos</h3><p>Que la revolución digital y la inteligencia artificial eleven la productividad y que sus ganancias vuelvan a la ciudadanía.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tinted" id="documento">
+  <div class="w">
+    <h2>El documento, por temas</h2>
+    <p class="lede">La reflexión en diez temas. Toca uno para desplegarlo, marca hasta tres como prioritarios y, si quieres, sugiere qué agregarías. Tus prioridades y sugerencias se suman a tu adhesión.</p>
+    <div class="doc-barra">
+      <a class="cta" href="documento.pdf" target="_blank" rel="noopener">Descargar el documento completo (PDF)</a>
+      <span class="prio-estado" id="prio-estado">Aún no eliges temas prioritarios.</span>
+    </div>
+    <div class="nube" id="nube" role="group" aria-label="Temas del documento">
+      <button type="button" class="palabra" data-id="empatia" style="--s:20px" aria-expanded="false" aria-controls="tema-panel">Empatía</button>
+      <button type="button" class="palabra" data-id="estado" style="--s:21px" aria-expanded="false" aria-controls="tema-panel">Estado y educación</button>
+      <button type="button" class="palabra" data-id="crecimiento" style="--s:23px" aria-expanded="false" aria-controls="tema-panel">Crecimiento y pymes</button>
+      <button type="button" class="palabra" data-id="confianza" style="--s:24px" aria-expanded="false" aria-controls="tema-panel">Confianza y comunidad</button>
+      <button type="button" class="palabra" data-id="mayoria" style="--s:46px" aria-expanded="false" aria-controls="tema-panel">Nicho o mayoría</button>
+      <button type="button" class="palabra" data-id="amplio" style="--s:38px" aria-expanded="false" aria-controls="tema-panel">Un partido más amplio</button>
+      <button type="button" class="palabra" data-id="digital" style="--s:23px" aria-expanded="false" aria-controls="tema-panel">Revolución digital</button>
+      <button type="button" class="palabra" data-id="seguridad" style="--s:22px" aria-expanded="false" aria-controls="tema-panel">Seguridad y protección</button>
+      <button type="button" class="palabra" data-id="futuro" style="--s:21px" aria-expanded="false" aria-controls="tema-panel">Recuperar el futuro</button>
+      <button type="button" class="palabra" data-id="territorio" style="--s:20px" aria-expanded="false" aria-controls="tema-panel">Descentralización</button>
+    </div>
+    <article class="tema-panel" id="tema-panel" hidden aria-live="polite">
+      <h3 id="tp-titulo"></h3>
+      <blockquote id="tp-extracto"></blockquote>
+      <div class="tp-texto" id="tp-texto"></div>
+      <button type="button" class="tp-mas" id="tp-mas">Seguir leyendo</button>
+      <div class="tp-acc">
+        <button type="button" class="tp-prio" id="tp-prio" aria-pressed="false"><span aria-hidden="true">☆</span> Marcar como prioritario</button>
+        <a href="#firmar" class="tp-sug" id="tp-sug">Sugerir algo sobre este tema →</a>
+      </div>
+    </article>
+    <details class="corrido">
+      <summary>Leer el documento completo de corrido</summary>
+      <article class="doc" id="doc">
+          <h3>Una historia excepcional, un futuro por construir</h3>
+          <p>A lo largo de sus 93 años de existencia, el Partido Socialista de Chile ha formado parte de diversas coaliciones políticas que condujeron los destinos del país. Aunque dichas coaliciones adquirieron diversas formas y sufrieron distintos destinos, en el balance el Partido ha dejado una impronta indeleble en la historia política de Chile. Esto es especialmente cierto desde el retorno a la democracia, donde el Partido Socialista ha sido el más estable –y por qué no decirlo, influyente—en coaliciones que han gobernado el país durante 28 años. Este papel lo ha ejercido no sólo desde responsabilidades en el Ejecutivo, sino también desde el Parlamento, los municipios y los gobiernos regionales.</p>
+          <p>La continuidad de la participación del Partido en la vida institucional del país, le ha permitido acumular una experiencia y capacidad de las que otros partidos carecen. Esta continuidad se explica a su vez por una base estable de apoyo y una militancia unida por la historia, los valores y la mística. Usando un término en boga, el PS sustentó su peso, influencia y liderazgo en un sólido nicho político y social.</p>
+          <p>Construir un nicho social y político ayuda a generar un piso firme de apoyo, pero también puede imponer un techo. Tomando como referente las votaciones de concejales en las elecciones municipales, el apoyo a candidatos socialistas se mantuvo en torno al 12% durante 20 años, hasta 2016, para bajar al entorno del 8% en las más recientes. Pese a ello, los acuerdos electorales, las tácticas políticas y la calidad de los candidatos socialistas han permitido que el PS tenga actualmente una favorable representación en la Cámara de Diputados (10 diputados y diputadas), el Senado (7 senadores y senadoras), los gobiernos regionales (3 gobernadores regionales) y los municipios (22 alcaldes y alcaldesas).</p>
+          <p>Aunque en todos los casos citados, la representación socialista es superior a la última votación de las listas del Partido de concejales, no puede asegurarse que esta favorable situación se mantenga en el futuro. Los profundos cambios en el entorno y la sustancial ampliación del universo de votantes una vez adoptada la inscripción universal con votación obligatoria generan el riesgo de reducir el techo de apoyo socialista. De ser así, la capacidad del Partido para influir el debate público y su liderazgo sea en el Gobierno o la Oposición, se verán reducidos.</p>
+          <p>Ser parte de una coalición tiene ventajas, pero también impone condiciones. Por un lado, las coaliciones permiten ampliar la convocatoria popular y acoger la diversidad del país. Por el otro, una coalición se sostiene sobre la base de concesiones mutuas y requiere de cohesión para mantenerse. Esto es especialmente complejo cuando las fuerzas políticas se agrupan en el curso del proceso electoral, sin una discusión programática profunda ni un diálogo sustantivo con la ciudadanía. Las coaliciones así constituidas están expuestas al oportunismo y al efectismo y dependen en buena medida de los liderazgos para sostenerse en el tiempo.</p>
+          <p>Los últimos 5 años presentan un buen ejemplo de las oportunidades y limitaciones que supone formar una coalición política. El PS apoyó sin condiciones a Gabriel Boric de cara a la segunda vuelta presidencial. El diálogo entre las fuerzas que lo apoyaron desde la primera vuelta y las que se incorporaron después se limitó a un “Acuerdo de Implementación Programática” que formuló una propuesta más realista de financiamiento, pero que estuvo lejos de representar un acuerdo en torno a valores, prioridades y propuestas. El liderazgo del Presidente, una vez en el Gobierno y el peso específico de los ministros, subsecretarios y autoridades regionales del Partido, permitió forjar una mayor unidad y responder a situaciones cambiantes sin tensionar a la coalición, pero esta puede ser más una excepción que una regla, como lo atestiguan las actuales tensiones al interior de la oposición.</p>
+          <p>Esta experiencia ilustra bien que la dinámica de las coaliciones políticas depende no sólo de como estas se constituyen, sino de que rol asume cada partido a su interior. El PS aportó experiencia, sensatez y responsabilidad a la coalición que apoyó al Presidente Boric, pero esos rasgos no fueron suficientes ni para liderarla ni para representar a un Partido que aspira a lograr transformaciones profundas en la sociedad.</p>
+          <h3>Dilemas de cara al futuro</h3>
+          <p>Lo anterior obliga a que los socialistas nos formulemos una pregunta fundamental: ¿Queremos seguir siendo un partido de nicho, dentro de coaliciones lideradas por otros, o queremos transformarnos en un partido con vocación de mayoría?</p>
+          <p>La opción entre estas dos alternativas no es trivial y no puede resolverse a través de caricaturas. No se trata de preguntarse si renovarse o morir, pues cualquiera de las dos opciones requiere de acciones que eviten la desaparición o irrelevancia del Partido. Tampoco se trata de imponer un liderazgo al interior de una coalición. La pregunta central es qué queremos ser en un momento en que se desarrollan profundos cambios en la sociedad y la economía.</p>
+          <p>Sobrevivir en un nicho, implicaría reforzar elementos identitarios del partido, fortalecer ciertos liderazgos emblemáticos, diferencias propuestas en ciertas áreas, visibilizar el trabajo parlamentario, fortalecer la cohesión interna mediante acuerdos entre las diversas corrientes, reforzar los cuadros internos, limitar los disensos, elaborar y negociar pactos. Ser un partido de nicho implica fundamentalmente proteger y preservar, tarea no trivial en nuestros días, pero también limitada en ambición y alcance.</p>
+          <p>Transformarse en un partido con vocación de mayoría, por su parte, implica ampliar la convocatoria e interlocución con la ciudadanía, entender sus preocupaciones, emociones, necesidades, hablar con un lenguaje comprensible y elaborar mensajes que integren y conecten con la ciudadanía.</p>
+          <p>Desarrollar una vocación de mayoría no equivale al “camino propio” que se discutió en la Democracia Cristiana durante muchos años, con la idea de liderar y gobernar solos, sin necesidad de aliados. Sí implica tener un peso específico y un ideario propio, que no emerja como contrapunto de otros, sino con capacidad de convocar, inspirar y liderar. Un partido con vocación de mayoría no se protege, sino que busca ser permeado por la sociedad.</p>
+          <p>Profundizar una cultura de nicho no parecerá para algunos como una mala perspectiva. Probablemente se sentirían más tranquilos y protegidos dentro de ella, mientras que la dinámica de las redes sociales facilitaría una lógica autorreferente y de autopreservación. La pregunta que tenemos que hacernos es si dicha estrategia tendría alguna capacidad para cambiar los destinos del país. Frente a ello, nos parece que la respuesta no es sólo negativa, sino contradictoria con la razón de ser de este Partido. “Contra el presente vergonzante, el socialismo surge ya”, dice nuestro himno. Una estrategia de nicho implica encerrarnos en nosotros mismos, contentarnos con acciones testimoniales, abandonar en la práctica nuestra vocación de cambio sin cargo de conciencia.</p>
+          <p>Las transformaciones en la economía han debilitado a la clase obrera y sus organizaciones tradicionales, han modificado las formas de producir, trabajar e insertarse en la economía y también han creado nuevos mecanismos de abuso y explotación. El poder ya no emana sólo del capital en una actividad fabril, sino que se extiende a las finanzas, los servicios desregulados, la economía digital y hasta el crimen organizado. Dicho poder se expresa no sólo a través del funcionamiento de los mercados, sino las redes de influencia, la publicidad, las redes sociales, la discriminación, la intimidación y las adicciones, como la ludopatía digital. En estas circunstancias, el sujeto político del socialismo, en lugar de estrecharse a los remanentes de las formas tradicionales de trabajo, debería ampliarse a todos aquellos que quieren cambiar lo que actualmente les entregan la economía, la sociedad y la política, desafiando a quienes buscan preservarlo.</p>
+          <p>La vocación de mayoría es lo que ha caracterizado a muchos partidos socialistas y socialdemócratas en el mundo, permitiéndoles transformar a la sociedad enriqueciendo y no debilitando su tejido social, construyendo un ideario capaz de desafiar a fuerzas conservadoras poderosas, incluyendo las formas de opresión propias de los rígidos socialismos reales de su época.</p>
+          <h3>Hacia un partido con vocación de mayoría</h3>
+          <p>Un Partido con vocación de mayoría debe proponerse construir una base social y electoral capaz de impulsar y mantener los cambios que el país requiere. En nuestra vida política, los socialistas nos hemos enfrentado más de una vez al desafío de impulsar cambios profundos sin contar con una mayoría capaz de materializarlos y sustentarlos en el tiempo. La experiencia ha sido traumática y ha inspirado reflexiones profundas sobre nuestra comprensión de la democracia y de las formas legítimas de acción política a su interior. El Partido Socialista no nació como una vanguardia iluminada ni ha practicado el centralismo democrático, y cuando lo hemos olvidado lo hemos terminado pagando caro; peor aún, hemos llevado a que Chile pague un alto costo.</p>
+          <p>Lo anterior no significa actuar de forma pasiva y conformista; significa ser capaces de entender la raíz de los problemas de las grandes mayorías y conectarse con las sensibilidades de la gente. El pragmatismo ayuda al cambio cuando es parte de un camino y el camino existe cuando sabemos a dónde queremos llegar.</p>
+          <p>Desarrollar una vocación de mayoría también tiene implicancias para la vida interna del Partido. Significa cultivar el diálogo, convocar a sectores capaces de enriquecer nuestra visión y nuestra comprensión del país como los jóvenes, las mujeres, los sindicalistas, el mundo de la cultura, de la ciencia, del emprendimiento y cultivar nuestra presencia en todo el territorio. En lugar de una convocatoria guiada por las exclusiones debemos pensar en ampliarla de modo de poder incorporar la visión de amplios segmentos de la ciudadanía, fortalecer la democracia interna, generar mecanismos transparentes y abiertos de participación e incidencia en las decisiones estratégicas del Partido, profesionalizar nuestras capacidades de elaboración programática y vincular de manera más efectiva a los militantes y adherentes con los espacios institucionales, sociales y territoriales donde se desarrolla la acción socialista.</p>
+          <p>Integrar la diversidad de la militancia socialista, actual y potencial, es un justo reconocimiento a los socialistas que han asumido crecientemente liderazgos en el mundo sindical, estudiantil, regional y de la sociedad civil. Después de muchos cuestionamientos y el surgimiento de nuevas fuerzas y movimientos, los jóvenes socialistas se han puesto a la cabeza de numerosos centros y federaciones de estudiantes. Lo mismo ha ocurrido en el plano sindical, donde los socialistas han ampliado su representación en la dirigencia de la CUT, liderando la organización y llevado la voz de los trabajadores a los grandes debates del país. Esos liderazgos permiten concebir la acción política mucho más allá de alcanzar el control del gobierno, que muchas veces oscurece el verdadero sentido de nuestra acción política. Debemos aspirar a ser un partido capaz de elevar su voz, ejercer su liderazgo y renovarse desde distintas dimensiones de la vida del país.</p>
+          <p>Cultivar la amplitud también lleva a ponderar adecuadamente la atención y el mensaje a los grupos identitarios. La denuncia del abuso y la discriminación, el reconocimiento de derechos y la valoración de la diversidad deben ser sin duda parte de nuestro ideario, pero no deben oscurecer ni subordinar la atención a los problemas de las grandes mayorías del país. Debemos ser capaces de reposicionar una agenda en favor de grupos históricamente excluidos desde el reconocimiento a trayectorias de vida marcadas por el abuso y la discriminación, construyendo un discurso común y universal y no solo la sumatoria de siglas y e ismos. Nuestra lógica debe ser la de reconocer la diversidad de la sociedad y ampliar la inclusión, no la de imponer a unos sobre otros. La discriminación reproduce la desigualdad económica, la discriminación laboral, la sensación de vulnerabilidad, la violencia y limitaciones a la libertad. La vocación de mayoría no implica abandonar luchas contra la discriminación, más bien exige comprenderlas dentro de un proyecto universal de emancipación, igualdad y libertad.</p>
+          <p>Junto con ampliar su propia militancia y reflejar tal amplitud en las instancias de dirección, un Partido Socialista con vocación de mayoría debe ser capaz de crear nuevas instancias basadas en afinidades políticas, así como alianzas en torno a proyectos específicos. Nadie debe sentirse en condiciones de exigir lealtades artificiales a los socialistas ni de imponer una unidad sin contenido ni estrategia.</p>
+          <h3>Una agenda para la mayoría</h3>
+          <p>Los cambios en la sociedad, el impacto de las redes sociales y las frustraciones públicas han ido llevando la política cada vez más al terreno de las emociones que dominan a la ciudadanía. Esa evolución ha perjudicado más a los sectores progresistas, tanto por la frustración respecto de las utopías en torno a las cuales tradicionalmente se han articulado, como por su progresivo distanciamiento derivado de la priorización de temáticas identitarias y formales que los han alejado de las grandes mayorías.</p>
+          <p>Frente a ello, los socialistas nos hemos debatido entre una lucha ideológica, un fuerte pragmatismo o una empatía superficial, rayana en el populismo. Ninguno de estos caminos ha sido especialmente provechoso y tampoco lo serán en el futuro. La empatía, no es simplemente compartir un sentimiento y apoyar una idea popular. La verdadera empatía se expresa en comprender las emociones, entender de dónde provienen, reemplazar los impulsos por estrategias y construir propuestas de política pública que representen una respuesta efectiva y sustantiva, integrándola a una agenda consistente de cambios.</p>
+          <p>La agenda de un Partido Socialista con vocación de mayoría, en consecuencia, debe conectar con las emociones que cruzan a la sociedad, ofreciendo respuestas marcadas por nuestro propio sello, transformándose en el corazón de nuestra propuesta al país.</p>
+          <p>Esto implica, en primer lugar, luchar contra la inseguridad y la incertidumbre que abruman a gran parte de los chilenos y chilenas y que es particular causa de angustia para las generaciones más jóvenes. Esta inseguridad se extiende desde el temor a ser víctima de un delito a la de sufrir una enfermedad crónica o perder el empleo. Los progresos hechos por el país en materia social bajo gobiernos progresistas no deberían ocultar el hecho de que se mantienen importantes vulnerabilidades, que incluso se han diversificado y nutrido del progreso tecnológico. Cuando el mundo avanza hacia una nueva era digital, en que se pone en duda hasta la capacidad del ser humano de controlar la inteligencia artificial, los chilenos exigen protección y apoyo, que no puede ser ofrecida más que por la propia sociedad organizada y el Estado como su instrumento. La seguridad es una base fundamental desde donde ejercer la libertad y generar los cambios.</p>
+          <p>No hay nada más contradictorio en la discusión pública actual que el contraste entre la certidumbre que se demanda para los grandes inversionistas y la incertidumbre que se tolera y aún cultiva para las grandes mayorías que no cuentan con medios para soportar una contingencia que amenaza su condición de vida.</p>
+          <p>Frente a esto, los socialistas debemos ponernos al frente de una agenda de protección social, donde el Estado movilice todos sus recursos, desde las policías, los organismos reguladores, la administración de justicia y las instituciones de la seguridad social, para proteger las libertades y las oportunidades de las personas. Debemos ser conscientes de que la inseguridad de muchos es producto de la concentración del poder y de la fuerza en unos pocos.</p>
+          <p>A pesar de la importancia del Estado para ofrecer esa protección, sin embargo, debemos evitar la tentación de condicionar toda la agenda socialista al control del Gobierno Central. A estas alturas deberíamos saber que, por exitoso que sea, un partido político no va a estar siempre en el Gobierno y que la alternancia, especialmente en ciclos de cuatro años, genera avances y retrocesos que, combinados, pueden equivaler a la inmovilidad, la frustración y el desgaste. Esto debería alentarnos a consolidar cada avance en materia de protección social a través de la generación de derechos exigibles e instituciones que los protejan. Del mismo modo, el Partido Socialista debe hacer suyas las banderas de la descentralización, entendiéndola como una oportunidad de dar continuidad a la agenda progresista más allá de los ciclos políticos nacionales, llevar al Estado más cerca de la gente, reconocer la relación de las personas y las empresas con su entorno, generar oportunidades en los lugares donde se trabaja, crea y emprende, y renovar los cuadros dirigentes. El Partido debe ser capaz de desafiar la tradicional fijación de la izquierda con el poder central, para pensar el Estado en un sentido amplio, distribuido a lo largo de todo el territorio.</p>
+          <p>La distribución democrática del poder implica también fortalecer a la comunidad, generando mayor cohesión en la sociedad. Un desafío central a este respecto es vencer la desconfianza que domina las relaciones entre las personas y las de éstas con las instituciones. Existe abundante evidencia que muestra a Chile como un país dominado por la desconfianza, la que aísla a las personas, debilita a la sociedad, dificulta el trabajo cooperativo y el emprendimiento y alienta el oportunismo y el abuso. No cabe duda de que en Chile la desconfianza se retroalimenta con el individualismo, lo que significa que el dominio de este último no va a cambiar si no se enfrenta el fenómeno de la desconfianza. Debemos mirar a ésta como un verdadero veneno para la sociedad, así como a la cohesión como la expresión más amplia de la fraternidad y a la confianza en las instituciones como un ingrediente fundamental para la efectividad de la acción del Estado.</p>
+          <p>Valorar la confianza institucional y la cohesión social demanda una agenda concreta para impulsarlas. La experiencia indica que la confianza se puede perder rápidamente a partir de un escándalo o de un fraude, pero eso no implica necesariamente que ésta se recupere o se cultive sólo sobre la base de mayores controles y transparencia. La confianza y la cohesión se construyen sobre la base de experiencias concretas y sistemáticas de interacción social e institucional positiva. Esto implica generar mayores espacios y oportunidades para la vida en comunidad, mejorar y proteger los espacios públicos, generar instancias de mediación y resolución de conflictos, invertir en información, prevención y orientación. Los consultorios, escuelas, municipalidades, centros comunitarios y hasta comisarías deben ser mucho más que infraestructuras, para transformarse en espacios donde se experimente la vida en comunidad, libre de violencia y abusos. A través de las políticas públicas deben generarse instancias que acerquen a personas de orígenes distintos, a través de servicios comunitarios, organizaciones y asociaciones en las que se puedan expresar las capacidades e intereses de cada uno. Estos son temas que marcaron mucho al socialismo en su origen y que debemos recuperar como parte de nuestro sello.</p>
+          <p>Pero los países requieren también de una base material para ofrecer mejores condiciones de vida. Progresar significa ampliar esa base material, especialmente para los que carecen de recursos. Más que reconocer la importancia del crecimiento económico, los socialistas debemos generar nuestra propia agenda y propuestas sobre cómo alcanzarlo. Dicha agenda debe partir por reconocer todo el potencial productivo del país que es subutilizado como producto de las exclusiones, los abusos y las desigualdades. La menor participación laboral de las mujeres, la informalidad, el centralismo, la sobreexplotación de recursos naturales, el abuso de las empresas incumbentes, la dificultad de las pequeñas empresas para crecer y la exclusión financiera, le cuestan varios puntos de crecimiento a nuestra economía y hacen que lo que se llega a generar como crecimiento sea más desigual e insostenible.</p>
+          <p>En el caso de las MIPYME no debemos pensar en estas empresas sólo como sujeto de subsidios y apoyos, sino que en las posibilidades que se abren al modernizar sus operaciones, incorporarse a cadenas de valor, mejorar el acceso a mercados y financiamiento y participar más activamente en el desarrollo económico.</p>
+          <p>Nuestra propia experiencia pasada y la de países que han avanzado en el camino del desarrollo, demuestra también que es la cooperación entre el Estado y el sector privado lo que ha permitido acelerar y hacer más sostenible el cambio tecnológico y el desarrollo de industrias de vanguardia. Mientras el Estado debe proteger a las personas frente a contingencias, éste también debe facilitar la renovación de la base productiva, impulsar la innovación y fomentar la competencia para las empresas. La cooperación público-privada es especialmente necesaria para transición verde, que representa una de las grandes oportunidades de desarrollo para Chile.</p>
+          <p>Una pregunta central de cara a la economía de hoy es cómo enfrentar la revolución digital que ya está marcando al mundo y lo seguirá haciendo en los próximos años. Un socialismo con vocación de mayoría no puede ignorar ese futuro o verlo sólo como una amenaza, tratando de impedir que ocurra. Debemos ser capaces de reconocer en ello una oportunidad para elevar la productividad, simplificar procesos, prestar mejores servicios y combatir la alienación propia de las formas tradicionales de trabajo. Esta oportunidad no se va a materializar sola, sin embargo; se requiere identificar qué aplicaciones de la inteligencia artificial tienen mayor capacidad para mejorar las condiciones de vida e impulsarlas con fuerza, cómo generar nuevos espacios y dimensiones de derechos sociales, cómo aplicar la IA al funcionamiento del Estado en beneficio de la comunidad. Debemos asimismo buscar la forma de aprovechar para los chilenos y chilenas la infraestructura digital que se ha ido instalando en nuestro territorio e identificar la forma de que las ganancias de productividad vuelvan a la ciudadanía en la forma de mayores ingresos y menor costo de vida. Por cierto que la IA también requiere un marco regulatorio adecuado, que incluya la transparencia de los algoritmos, la supervisión humana en las decisiones que afecten derechos y pilotos acotados antes de escalar su uso.</p>
+          <p>Esto tiene asimismo implicancias para el histórico desafío de superar el capitalismo. La revolución digital está dejando atrás los modos de producción propios de la revolución industrial y la actividad fabril. El poder económico del futuro está basado en la información, los datos, el acceso al conocimiento y los algoritmos. El capitalismo de los siglos XIX y XX va a ser superado por la revolución digital, pero ésta puede llevar a concentrar sus beneficios aún más o bien distribuirse al conjunto de la sociedad, contribuyendo a que ésta rompa sus cadenas y logre emanciparse de las diversas formas de abuso a que ha estado sujeta. Los socialistas debemos luchar por esto último.</p>
+          <p>Finalmente, un socialismo con vocación de mayoría no debe ver al Estado como una abstracción, una herramienta o un ideal, sino como una organización o una red de organizaciones cuya razón de ser es el servir a la ciudadanía, protegiendo a los más débiles, controlando a los poderosos, garantizando derechos y prestando servicios en favor de los desprotegidos. Para ello requerimos un Estado capaz de movilizar toda su fuerza legal, organizacional y operativa en beneficio de las grandes mayorías. Cuidar al Estado no puede limitarse a una cuestión discursiva ni menos a transformarlo en una fuente de privilegios. Cuidar al Estado significa relevar su vocación de servicio a la ciudadanía, incorporando prácticas, estándares y tecnología, exigiéndole y corrigiéndole cada vez que corresponda. Ello debe lograrse con y no en contra de los funcionarios, con quienes debemos construir una alianza que reivindique, reconozca y estimule el servicio público.</p>
+          <p>En ningún campo esta tarea es más importante que en la Educación. Este es el servicio público por antonomasia, desde donde se pueden vencer las tendencias a reproducir las desigualdades. El desarrollar, extender y mejorar la educación pública es una tarea que debemos abordar con sentido de urgencia y con sustancia, buscando desarrollar en los niños y jóvenes las capacidades y competencias necesarias para el mundo de hoy, extendiéndolas desde los primeros años a toda la vida. Hemos gastado demasiado tiempo y recursos en cambios organizativos, financieros o formales, hoy debemos concentrarnos en mejorar la sustancia de la Educación.</p>
+          <h3>Recuperar el futuro para el pueblo chileno</h3>
+          <p>Quizás lo que mejor grafica la situación actual del pueblo chileno es la sensación de haber perdido el futuro. A pesar del enorme progreso económico y social del país en los últimos 35 años, muchos tienen dudas sobre si vivirán mejor que sus padres o sobre si sus hijos podrán aspirar a superarlos. Cuando se pierde la convicción de que el futuro puede ser mejor también se debilita la motivación para seguir luchando, peor aún si la única perspectiva es hacerlo en soledad.</p>
+          <p>El gran desafío actual para el mundo progresista es devolverle a las chilenas y chilenos la propiedad sobre su futuro, revivir la esperanza de un mañana mejor, no como un acto de fe ciega, sino como una convicción surgida de una visión y una agenda concreta sobre cómo ese futuro se puede construir conjuntamente.</p>
+          <p>Los socialistas debemos hacer nuestro este desafío, porque está en nuestra historia, nuestras formas de hacer política, en nuestro sentido de propósito. En nuestras propuestas y nuestra acción, los socialistas debemos reflejar esta esencia, convocar y liderar, trabajando para las mayorías y destacando lo que nos diferencia de otras fuerzas políticas: empatizar, desafiar, proponer, ser capaces de hacer, siempre con los valores de la solidaridad, la democracia, las acciones colectivas.</p>
+          <p>En otras palabras, se trata de asumir el futuro, recuperar la esperanza para el pueblo, ofrecer un modelo de desarrollo que no requiera de la exclusión ni le tema al cambio tecnológico. Debemos ser un partido sin complejos, con vocación de mayoría, orgulloso de su pasado, pero comprometido con construir el futuro.</p>
+          <p class="autor">Documento de trabajo abierto a aportes · Redacción inicial: Mario Marcel</p>
+      </article>
+    </details>
+  </div>
+</section>
+
+<section class="band" id="firmar">
+  <div class="w">
+    <h2>Adhiere y participa</h2>
+    <p class="lede">Si compartes esta reflexión programática, adhiere con tu nombre y participa en su desarrollo: elige los temas que te parecen prioritarios y propón ideas. Cada adhesión se verifica antes de aparecer en la lista.</p>
+    <div class="firmar">
+      <div>
+        <form id="form" novalidate>
+          <div class="dos">
+            <div class="campo" data-c="nombre"><label for="f-nombre">Nombre y apellido</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required><div class="err">Escribe tu nombre y apellido.</div></div>
+            <div class="campo" data-c="correo"><label for="f-correo">Correo electrónico <span class="ayuda">· no se publica</span></label><input id="f-correo" name="correo" type="email" autocomplete="email" required><div class="err">Revisa tu correo.</div></div>
+          </div>
+          <div class="dos">
+            <div class="campo" data-c="cargo"><label for="f-cargo">Cargo u organización</label><input id="f-cargo" name="cargo" type="text" autocomplete="organization-title" required placeholder="Ej.: Dirigenta sindical, Unapyme"><div class="err">Cuéntanos tu cargo u organización.</div></div>
+            <div class="campo" data-c="comuna"><label for="f-comuna">Comuna o región</label><input id="f-comuna" name="comuna" type="text" autocomplete="address-level2" required><div class="err">Indica tu comuna o región.</div></div>
+          </div>
+          <div class="dos">
+            <div class="campo" data-c="mundo"><label for="f-mundo-in">¿Desde qué mundo participas?</label>
+              <select id="f-mundo-in" name="mundo" required>
+                <option value="">Elige una opción</option>
+                <option>Sindical</option><option>Productivo o pymes</option><option>Academia</option><option>Jóvenes</option>
+                <option>Organizaciones sociales o de mujeres</option><option>Partido o autoridades</option><option>Otro</option>
+              </select><div class="err">Elige una opción.</div></div>
+            <div class="campo" data-c="milita"><label for="f-milita">¿Militas en el PS? <span class="ayuda">· opcional, no se publica</span></label>
+              <select id="f-milita" name="milita"><option value="">Prefiero no responder</option><option>Sí</option><option>No</option></select></div>
+          </div>
+          <div class="form-temas" id="form-temas"><b>Tus temas prioritarios</b><div class="chips" id="chips"></div></div>
+          <div class="campo" data-c="sugerencia"><label for="f-sug">¿Qué le agregarías o cambiarías? <span class="ayuda">· opcional</span></label><textarea id="f-sug" name="sugerencia" maxlength="1500"></textarea></div>
+          <div class="hp" aria-hidden="true"><label>No llenar <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+          <div class="campo" data-c="consiento">
+            <label class="check"><input type="checkbox" id="f-consiento" name="consiento" required><span>Autorizo que se publiquen mi nombre, mi cargo u organización y mi comuna como adherente de esta convocatoria.</span></label>
+            <div class="err">Necesitamos tu autorización para publicar tu adhesión.</div>
+          </div>
+          <label class="check"><input type="checkbox" id="f-contacto" name="contacto"><span>Quiero recibir novedades sobre esta iniciativa.</span></label>
+          <div class="enviar"><button class="cta" type="submit" id="btn-firmar">Adherir</button><span class="nota" id="estado" role="status"></span></div>
+        </form>
+        <div class="ok" id="ok" tabindex="-1">
+          <h3>Gracias por adherir</h3>
+          <p>Recibimos tu adhesión, tus prioridades y tus ideas. La revisaremos y aparecerá en la lista de adherentes en las próximas horas.</p>
+          <div class="compartir">
+            <a class="cta" id="sh-wa" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+            <a class="cta ghost" id="sh-x" href="#" target="_blank" rel="noopener">Compartir en X</a>
+          </div>
+        </div>
+      </div>
+      <aside class="datos">
+        <h3>Sobre tus datos</h3>
+        <p>Adherir a esta convocatoria expresa una opinión política. Por eso solo publicamos lo que autorizas:</p>
+        <ul>
+          <li>Se publican tu nombre, tu cargo u organización y tu comuna o región.</li>
+          <li>Tu correo y tu respuesta sobre militancia no se publican nunca.</li>
+          <li>Puedes pedir que retiremos tu adhesión en cualquier momento escribiendo al correo de contacto.</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="firmantes">
+  <div class="w">
+    <h2>Quiénes adhieren</h2>
+    <p class="lede">Personas de distintos mundos —sindical, productivo, académico, juvenil, territorial— que comparten la convicción de un socialismo con vocación de mayoría.</p>
+    <div class="mundos" id="mundos"></div>
+    <div class="filtros">
+      <input id="q" type="search" placeholder="Buscar por nombre u organización" aria-label="Buscar adherente">
+      <select id="f-mundo" aria-label="Filtrar por mundo"><option value="">Todos los mundos</option></select>
+    </div>
+    <div id="lista"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <span>Fuerza de Mayoría · Convocatoria programática, 2026 · versión beta</span>
+    <span>Contacto: <span id="contacto">por definir</span></span>
+    <span class="aviso-pie">Iniciativa de personas que se reconocen en el socialismo chileno. No es una instancia oficial del Partido Socialista de Chile.</span>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== Configuración ===== */
+const CONFIG = {
+  SHEET_ID: "1NaJJHHxBQQ7sDwrMLl4kJt6o7VCUY0dr8pG5P7jEttA",
+  SHEET_GID: "0",
+  // Google Form que recibe las adhesiones por detrás. Vacío = modo vista previa (no envía nada).
+  FORM_ACTION: "",           // ej.: https://docs.google.com/forms/d/e/XXXX/formResponse
+  ENTRIES: {nombre:"", correo:"", cargo:"", comuna:"", mundo:"", milita:"", consiento:"", contacto:"", temas:"", sugerencia:""},
+  SI: "Sí",
+  CONTACTO: "",
+  META_PASOS: [100, 250, 500, 1000, 2500, 5000, 10000]
+};
+const RESPALDO = [
+  {nombre:"Mario Marcel", cargo_organizacion:"Economista, ex ministro de Hacienda", comuna_region:"", mundo:"Ex autoridades", tipo:"Fundador"},
+  {nombre:"Ricardo Montero", cargo_organizacion:"", comuna_region:"", mundo:"Núcleo promotor", tipo:"Fundador"},
+  {nombre:"Andrés Smith", cargo_organizacion:"Ex asesor del Ministerio de Hacienda", comuna_region:"", mundo:"Núcleo promotor", tipo:"Fundador"},
+  {nombre:"Juan Pablo Castro", cargo_organizacion:"", comuna_region:"", mundo:"Núcleo promotor", tipo:"Fundador"},
+  {nombre:"Tomás Laibe", cargo_organizacion:"Ex convencional constituyente por Aysén", comuna_region:"", mundo:"Núcleo promotor", tipo:"Fundador"},
+  {nombre:"Silvia Silva", cargo_organizacion:"Ajunji – CUT", comuna_region:"", mundo:"Sindical", tipo:"Fundador"},
+  {nombre:"Lautaro Videla", cargo_organizacion:"Unapyme", comuna_region:"", mundo:"Productivo", tipo:"Fundador"},
+  {nombre:"Paola Morales", cargo_organizacion:"Asof", comuna_region:"", mundo:"Productivo", tipo:"Fundador"},
+  {nombre:"Allan Álvarez", cargo_organizacion:"Ex presidente de la Juventud Socialista", comuna_region:"", mundo:"Jóvenes", tipo:"Fundador"},
+  {nombre:"Andrés Cruz", cargo_organizacion:"Académico Universidad de Concepción", comuna_region:"", mundo:"Academia", tipo:"Fundador"}
+];
+const $ = (s) => document.querySelector(s);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+
+/* Temas: cada tema toma sus párrafos del documento completo (índices de párrafo) */
+const DP = [...document.querySelectorAll('#doc p:not(.autor)')].map(p => p.textContent);
+const R = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const DEF = {
+  mayoria:     {t:"Nicho o mayoría", e:"Un partido con vocación de mayoría no se protege, sino que busca ser permeado por la sociedad.", i:[...R(0,12), 14]},
+  amplio:      {t:"Un partido más amplio", e:"En lugar de una convocatoria guiada por las exclusiones debemos pensar en ampliarla", i:[13, ...R(15,20)]},
+  empatia:     {t:"Emociones y empatía", e:"La empatía, no es simplemente compartir un sentimiento y apoyar una idea popular.", i:R(21,23)},
+  seguridad:   {t:"Seguridad y protección social", e:"La seguridad es una base fundamental desde donde ejercer la libertad y generar los cambios.", i:R(24,26)},
+  territorio:  {t:"Descentralización", e:"pensar el Estado en un sentido amplio, distribuido a lo largo de todo el territorio.", i:[27]},
+  confianza:   {t:"Confianza y comunidad", e:"La confianza y la cohesión se construyen sobre la base de experiencias concretas y sistemáticas de interacción social e institucional positiva.", i:R(28,29)},
+  crecimiento: {t:"Crecimiento, pymes y desarrollo", e:"Más que reconocer la importancia del crecimiento económico, los socialistas debemos generar nuestra propia agenda y propuestas sobre cómo alcanzarlo.", i:R(30,32)},
+  digital:     {t:"Revolución digital e inteligencia artificial", e:"Un socialismo con vocación de mayoría no puede ignorar ese futuro o verlo sólo como una amenaza", i:R(33,34)},
+  estado:      {t:"Estado y educación pública", e:"Cuidar al Estado significa relevar su vocación de servicio a la ciudadanía", i:R(35,36)},
+  futuro:      {t:"Recuperar el futuro", e:"devolverle a las chilenas y chilenos la propiedad sobre su futuro", i:R(37,40)}
+};
+const TEMAS = Object.fromEntries(Object.entries(DEF).map(([k, v]) => [k, {t: v.t, e: v.e, p: v.i.map(n => DP[n])}]));
+const TITULOS = Object.fromEntries(Object.entries(TEMAS).map(([k, v]) => [k, v.t]));
+const PRIO = []; let temaAbierto = null;
+const panel = $('#tema-panel');
+function abrirTema(id){
+  if (temaAbierto === id) { cerrarTema(); return; }
+  temaAbierto = id; const t = TEMAS[id];
+  $('#tp-titulo').textContent = t.t;
+  const ex = t.e; $('#tp-extracto').textContent = '«' + (/^[a-záéíóúñ]/.test(ex) ? '…' : '') + ex + (/[.]$/.test(ex) ? '' : '…') + '»';
+  const tx = $('#tp-texto'); tx.replaceChildren(...t.p.map(x => el('p', null, x)));
+  tx.classList.toggle('corto', t.p.length > 1); const mas = $('#tp-mas'); mas.hidden = t.p.length < 2;
+  mas.textContent = 'Seguir leyendo (' + t.p.length + ' párrafos)';
+  panel.hidden = false;
+  document.querySelectorAll('.palabra').forEach(b => b.setAttribute('aria-expanded', b.dataset.id === id ? 'true' : 'false'));
+  pintarPrio();
+  panel.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+function cerrarTema(){ temaAbierto = null; panel.hidden = true; document.querySelectorAll('.palabra').forEach(b => b.setAttribute('aria-expanded', 'false')); }
+function pintarPrio(){
+  document.querySelectorAll('.palabra').forEach(b => { const k = PRIO.indexOf(b.dataset.id); b.classList.toggle('prio', k >= 0); if (k >= 0) b.dataset.rank = k + 1; });
+  if (temaAbierto) { const k = PRIO.indexOf(temaAbierto), b = $('#tp-prio');
+    b.setAttribute('aria-pressed', k >= 0 ? 'true' : 'false');
+    b.innerHTML = ''; b.append(el('span', null, k >= 0 ? '★ ' : '☆ '), document.createTextNode(k >= 0 ? 'Prioridad ' + (k + 1) + ' · quitar' : 'Marcar como prioritario')); }
+  $('#prio-estado').textContent = PRIO.length ? 'Elegiste ' + PRIO.length + ' de 3 temas prioritarios.' : 'Aún no eliges temas prioritarios.';
+  const ch = $('#chips'); ch.replaceChildren();
+  if (!PRIO.length) ch.append(el('span', 'nota', 'Ninguno todavía. Puedes elegir hasta tres en la sección de temas.'));
+  PRIO.forEach(id => { const c = el('span', 'chip', TITULOS[id] + ' '); const x = el('button', null, '×'); x.type = 'button'; x.setAttribute('aria-label', 'Quitar ' + TITULOS[id]); x.addEventListener('click', () => { PRIO.splice(PRIO.indexOf(id), 1); pintarPrio(); }); c.append(x); ch.append(c); });
+}
+document.querySelectorAll('.palabra').forEach(b => b.addEventListener('click', () => abrirTema(b.dataset.id)));
+$('#tp-mas').addEventListener('click', () => { $('#tp-texto').classList.remove('corto'); $('#tp-mas').hidden = true; });
+$('#tp-prio').addEventListener('click', () => {
+  const id = temaAbierto; if (!id) return; const k = PRIO.indexOf(id);
+  if (k >= 0) PRIO.splice(k, 1); else if (PRIO.length < 3) PRIO.push(id);
+  else { $('#prio-estado').textContent = 'Ya elegiste 3 temas. Quita uno para elegir otro.'; return; }
+  pintarPrio();
+});
+$('#tp-sug').addEventListener('click', e => {
+  e.preventDefault(); if (!temaAbierto) return;
+  const t = $('#f-sug'), pref = '[' + TITULOS[temaAbierto] + '] ';
+  if (!t.value.includes(pref)) t.value = (t.value ? t.value.trimEnd() + '\n' : '') + pref;
+  $('#firmar').scrollIntoView(); setTimeout(() => { t.focus(); t.setSelectionRange(t.value.length, t.value.length); }, 400);
+});
+pintarPrio();
+if (CONFIG.CONTACTO) $('#contacto').textContent = CONFIG.CONTACTO;
+
+/* Formulario */
+const form = $('#form'), estado = $('#estado');
+const reglas = {
+  nombre: v => v.trim().split(/\s+/).length >= 2,
+  correo: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+  cargo: v => v.trim().length >= 2,
+  comuna: v => v.trim().length >= 2,
+  mundo: v => !!v
+};
+function validar() {
+  let ok = true, primero = null;
+  for (const [k, f] of Object.entries(reglas)) {
+    const c = form.querySelector(`[data-c="${k}"]`), v = form.elements[k].value, bien = f(v);
+    c.classList.toggle('mal', !bien); if (!bien) { ok = false; primero = primero || form.elements[k]; }
+  }
+  const cs = form.querySelector('[data-c="consiento"]'), cb = form.elements.consiento.checked;
+  cs.classList.toggle('mal', !cb); if (!cb) { ok = false; primero = primero || form.elements.consiento; }
+  if (primero) primero.focus();
+  return ok;
+}
+form.addEventListener('input', e => { const c = e.target.closest('.campo'); if (c) c.classList.remove('mal'); });
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (form.elements.web.value) return;
+  if (!validar()) { estado.textContent = 'Revisa los campos marcados.'; return; }
+  const b = $('#btn-firmar'); b.disabled = true; estado.textContent = 'Enviando…';
+  const v = k => form.elements[k].value.trim();
+  if (CONFIG.FORM_ACTION) {
+    const p = new URLSearchParams(), E = CONFIG.ENTRIES;
+    const put = (k, x) => { if (E[k] && x) p.append(E[k], x); };
+    put('nombre', v('nombre')); put('correo', v('correo')); put('cargo', v('cargo')); put('comuna', v('comuna'));
+    put('mundo', v('mundo')); put('milita', v('milita'));
+    put('sugerencia', v('sugerencia')); if (E.temas) PRIO.forEach(id => p.append(E.temas, TITULOS[id]));
+    put('consiento', CONFIG.SI); if (form.elements.contacto.checked) put('contacto', CONFIG.SI);
+    try { await fetch(CONFIG.FORM_ACTION, {method: 'POST', mode: 'no-cors', body: p}); }
+    catch (err) { b.disabled = false; estado.textContent = 'No pudimos enviar tu adhesión. Revisa tu conexión e inténtalo de nuevo.'; return; }
+  }
+  form.style.display = 'none';
+  const ok = $('#ok'); ok.style.display = 'block'; ok.focus();
+  if (!CONFIG.FORM_ACTION) ok.querySelector('p').textContent = 'Versión beta: el formulario todavía no está conectado, así que esta adhesión no se guardó.';
+});
+const url = location.href.split('#')[0];
+const msg = 'Adherí a la convocatoria «Por un Partido Socialista con vocación de mayoría». Súmate: ';
+$('#sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg + url);
+$('#sh-x').href = 'https://x.com/intent/post?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(url);
+
+/* Adherentes */
+function parseCSV(t) {
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < t.length; i++) { const ch = t[i];
+    if (q) { if (ch == '"') { if (t[i+1] == '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch == '"') q = true; else if (ch == ',') { row.push(cur); cur = ''; }
+    else if (ch == '\n' || ch == '\r') { if (ch == '\r' && t[i+1] == '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += ch; }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  const h = rows.shift().map(s => s.trim().toLowerCase());
+  return rows.filter(r => r.some(c => c.trim())).map(r => Object.fromEntries(h.map((k, i) => [k, (r[i] || '').trim()])));
+}
+let DATA = [];
+const esFund = r => /fundador/i.test(r.tipo || '');
+function pintar() {
+  const fs = DATA.filter(r => r.nombre), fund = fs.filter(esFund);
+  const pm = {}; fs.forEach(r => { const m = r.mundo || 'Otros'; if (m === 'Núcleo promotor') return; pm[m] = (pm[m] || 0) + 1; });
+  $('#c-total').textContent = fs.length.toLocaleString('es-CL');
+  $('#c-fund').textContent = fund.length.toLocaleString('es-CL');
+  $('#c-mundos').textContent = Object.keys(pm).length;
+  const meta = CONFIG.META_PASOS.find(m => m > fs.length) || Math.ceil((fs.length + 1) / 1000) * 1000;
+  $('#meta').textContent = meta.toLocaleString('es-CL');
+  const N = 100, por = meta / N, dots = $('#dots'); dots.replaceChildren();
+  const llenos = Math.min(N, Math.ceil(fs.length / por)), azules = Math.min(llenos, Math.ceil(fund.length / por));
+  for (let i = 0; i < N; i++) { const s = el('span'); if (i < azules) s.className = 'f'; else if (i < llenos) s.className = 'on'; dots.append(s); }
+  dots.setAttribute('aria-label', fs.length + ' adhesiones de una meta de ' + meta);
+  const mx = Math.max(1, ...Object.values(pm)), cm = $('#mundos'); cm.replaceChildren();
+  const sel = $('#f-mundo'), prev = sel.value; sel.replaceChildren(new Option('Todos los mundos', ''));
+  Object.entries(pm).sort((a, b) => b[1] - a[1]).forEach(([m, n]) => {
+    const d = el('div', 'mundo'); d.append(el('strong', null, n), el('span', null, m));
+    const b = el('div', 'barra'), i = el('i'); i.style.width = (n / mx * 100) + '%'; b.append(i); d.append(b); cm.append(d);
+    sel.append(new Option(m, m)); });
+  sel.value = prev; listar(); pintarPeek(fs);
+}
+function pintarPeek(fs){
+  const peso = r => (r.mundo === 'Ex autoridades' ? 2 : r.mundo === 'Núcleo promotor' ? 1 : 0);
+  const imp = fs.filter(esFund).map((r, i) => [r, i]).sort((a, b) => peso(a[0]) - peso(b[0]) || a[1] - b[1]).map(x => x[0]);
+  const base = imp.length ? imp : fs, mostrar = base.slice(0, 6), ul = $('#peek'); ul.replaceChildren();
+  mostrar.forEach(r => { const li = el('li'); li.append(el('b', null, r.nombre), document.createTextNode(r.cargo_organizacion || r.mundo || '')); ul.append(li); });
+  const resto = fs.length - mostrar.length;
+  $('#peek-mas').textContent = resto > 0 ? 'Y ' + resto.toLocaleString('es-CL') + ' más · ver todos los adherentes →' : 'Ver todos los adherentes →';
+}
+function listar() {
+  const q = $('#q').value.trim().toLowerCase(), m = $('#f-mundo').value;
+  const f = DATA.filter(r => r.nombre && (!m || (r.mundo || 'Otros') === m) && (!q || (r.nombre + ' ' + (r.cargo_organizacion||'') + ' ' + (r.comuna_region||'')).toLowerCase().includes(q)));
+  const cont = $('#lista'); cont.replaceChildren(); let algo = false;
+  [['Impulsores', f.filter(esFund)], ['Adherentes', f.filter(r => !esFund(r))]].forEach(([t, arr]) => {
+    if (!arr.length) return; algo = true;
+    cont.append(el('p', 'grupo', t + ' (' + arr.length.toLocaleString('es-CL') + ')'));
+    const tb = el('table', 'tabla'), th = el('thead'), hr = el('tr');
+    ['Nombre', 'Cargo u organización', 'Comuna o región'].forEach(x => hr.append(el('th', null, x))); th.append(hr); tb.append(th);
+    const body = el('tbody');
+    arr.forEach(r => { const tr = el('tr'); [r.nombre, r.cargo_organizacion, r.comuna_region].forEach(x => tr.append(el('td', null, x || ''))); body.append(tr); });
+    tb.append(body); cont.append(tb); });
+  if (!algo) cont.append(el('p', 'vacio', 'No hay adherentes que coincidan con la búsqueda.'));
+}
+$('#q').addEventListener('input', listar); $('#f-mundo').addEventListener('change', listar);
+async function cargar() {
+  try {
+    const u = 'https://docs.google.com/spreadsheets/d/' + CONFIG.SHEET_ID + '/gviz/tq?tqx=out:csv&gid=' + CONFIG.SHEET_GID + '&t=' + Date.now();
+    const r = await fetch(u, {cache: 'no-store'}); if (!r.ok) throw 0;
+    const d = parseCSV(await r.text()); if (!d.length || !('nombre' in d[0])) throw 0; DATA = d;
+  } catch (e) { if (!DATA.length) DATA = RESPALDO; }
+  pintar();
+}
+cargar(); setInterval(cargar, 120000);
+}
+</script>
+</body>
+</html>
