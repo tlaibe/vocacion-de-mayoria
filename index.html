@@ -550,7 +550,7 @@ let DATA = [];
 const esFund = r => /fundador/i.test(r.tipo || '');
 function pintar() {
   const fs = DATA.filter(r => r.nombre), fund = fs.filter(esFund);
-  $('#c-total').textContent = fs.length.toLocaleString('es-CL');
+  const adh = fs.length - fund.length; $('#c-total').textContent = adh > 0 ? adh.toLocaleString('es-CL') : '—';
   $('#c-fund').textContent = fund.length.toLocaleString('es-CL');
 
   listar();
