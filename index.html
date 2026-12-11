@@ -648,7 +648,7 @@ const DESTACADOS = [
   {n:"Silvia Silva", c:"Presidenta Ajunji", q:""},
   {n:"Paola Morales", c:"Presidenta ASOF", q:""},
   {n:"Ignacia Fernández", c:"Ex subsecretaria", q:""},
-  {n:"Fernanda Martínez", c:"Senadora universitaria U. de Chile", q:""},
+  {n:"Catalina Jofré", c:"Ex presidenta FEUC", q:""},
   {n:"Luis Cuvertino", c:"Gobernador de Los Ríos", q:""}
 ];
 function destacar() {
@@ -656,7 +656,7 @@ function destacar() {
   if (nf) { $('#dest-intro').textContent = `Algunas de las ${nf.toLocaleString('es-CL')} personas que la impulsan:`; $('#peek-mas').textContent = `Ver a las ${nf.toLocaleString('es-CL')} personas que la impulsan y a quienes adhieren →`; }
   const ul = $('#destacados'); if (ul.childElementCount) return;
   DESTACADOS.forEach(d => { const li = el('li');
-    li.append(el('blockquote', d.q ? 'cuna' : 'cuna vacia', d.q ? '«' + d.q + '»' : 'Cuña por incluir'));
+    li.append(el('blockquote', d.q ? 'cuna' : 'cuna vacia', d.q ? '«' + d.q + '»' : 'Cuña o foto'));
     const pie = el('div', 'pie'); pie.append(el('b', null, d.n), el('span', null, d.c)); li.append(pie); ul.append(li); });
 }
 function listar() {
