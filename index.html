@@ -131,6 +131,7 @@ input:focus,select:focus{border-color:var(--slate);outline:none;box-shadow:0 0 0
 .vacio{color:var(--sub);font-style:italic}
 .ctx.solo{grid-template-columns:minmax(0,1fr)}
 .aviso-imp{font-size:15px;color:var(--sub);border-left:3px solid var(--rojo);padding-left:12px;max-width:42em;margin:0 0 22px}
+.dest-intro{font-weight:600;font-size:15px;margin:0 0 12px}
 .destacados{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 @media(max-width:820px){.destacados{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.destacados{grid-template-columns:minmax(0,1fr)}}
@@ -251,6 +252,7 @@ textarea:focus{border-color:var(--slate);outline:none}
   <div class="w">
     <h2>Quiénes la impulsan</h2>
     <p class="aviso-imp">No hablamos en nombre del Partido Socialista. Somos personas que nos reconocemos en la tradición del socialismo chileno.</p>
+    <p class="dest-intro" id="dest-intro">Algunas de las personas que la impulsan:</p>
     <ul class="destacados" id="destacados"></ul>
     <a class="peek-mas" href="#firmantes" id="peek-mas">Ver a todas las personas que la impulsan y adhieren →</a>
   </div>
@@ -648,6 +650,8 @@ const DESTACADOS = [
   {n:"Luis Cuvertino", c:"Gobernador de Los Ríos", q:""}
 ];
 function destacar() {
+  const nf = DATA.filter(x => /fundador/i.test(x.tipo || '')).length;
+  if (nf) { $('#dest-intro').textContent = `Algunas de las ${nf.toLocaleString('es-CL')} personas que la impulsan:`; $('#peek-mas').textContent = `Ver a las ${nf.toLocaleString('es-CL')} personas que la impulsan y a quienes adhieren →`; }
   const ul = $('#destacados'); if (ul.childElementCount) return;
   DESTACADOS.forEach(d => { const li = el('li');
     li.append(el('blockquote', d.q ? 'cuna' : 'cuna vacia', d.q ? '«' + d.q + '»' : 'Cuña por incluir'));
