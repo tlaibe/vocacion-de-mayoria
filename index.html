@@ -283,7 +283,7 @@ textarea:focus{border-color:var(--slate);outline:none}
       <button type="button" class="palabra" data-id="confianza" style="--s:24px" aria-expanded="false" aria-controls="tema-panel">Confianza y comunidad</button>
       <button type="button" class="palabra" data-id="servicios" style="--s:22px" aria-expanded="false" aria-controls="tema-panel">Salud, educación y cuidados</button>
       <button type="button" class="palabra" data-id="mayoria" style="--s:46px" aria-expanded="false" aria-controls="tema-panel">Del nicho a la mayoría</button>
-      <button type="button" class="palabra" data-id="amplio" style="--s:38px" aria-expanded="false" aria-controls="tema-panel">Un partido más amplio</button>
+      <button type="button" class="palabra" data-id="amplio" style="--s:38px" aria-expanded="false" aria-controls="tema-panel">Un socialismo que convoca</button>
       <button type="button" class="palabra" data-id="digital" style="--s:23px" aria-expanded="false" aria-controls="tema-panel">Revolución digital</button>
       <button type="button" class="palabra" data-id="seguridad" style="--s:22px" aria-expanded="false" aria-controls="tema-panel">Seguridad y protección</button>
       <button type="button" class="palabra" data-id="mundo" style="--s:19px" aria-expanded="false" aria-controls="tema-panel">Internacionalismo</button>
@@ -505,7 +505,7 @@ const DP = [...document.querySelectorAll('#doc p:not(.autor)')].map(p => p.textC
 const R = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
 const DEF = {
   mayoria:     {t:"Del nicho a la mayoría", e:"Un partido con vocación de mayoría no se protege del entorno, sino que busca ser permeado por la sociedad.", i:[...R(0,13), 15]},
-  amplio:      {t:"Un partido más amplio", e:"En lugar de una convocatoria guiada por las exclusiones debemos pensar en ampliarla.", i:[14, ...R(16,22)]},
+  amplio:      {t:"Un socialismo que convoca", e:"En lugar de una convocatoria guiada por las exclusiones debemos pensar en ampliarla.", i:[14, ...R(16,22)]},
   empatia:     {t:"Emociones y empatía", e:"La verdadera empatía se expresa en comprender las emociones, entender de dónde provienen", i:R(23,25)},
   seguridad:   {t:"Seguridad y protección", e:"La seguridad es una base fundamental desde donde ejercer la libertad y promover los cambios que el país requiere.", i:R(26,27)},
   territorio:  {t:"Descentralización", e:"pensar el Estado en un sentido amplio, distribuido a lo largo de todo el país.", i:[28]},
