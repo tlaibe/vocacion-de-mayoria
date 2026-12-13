@@ -295,10 +295,9 @@ textarea:focus{border-color:var(--slate);outline:none}
 <section class="band tinted" id="documento">
   <div class="w">
     <h2>El documento, por temas</h2>
-    <p class="lede">La reflexión en doce temas, ordenados en tres ejes: convocar, renovar y construir. Toca uno para desplegarlo, marca hasta tres como prioritarios y, si quieres, sugiere qué agregarías. Tus prioridades y sugerencias se suman a tu adhesión.</p>
+    <p class="lede">La reflexión en doce temas, ordenados en tres ejes: convocar, renovar y construir. Toca uno para desplegarlo y, si quieres, sugiere qué agregarías. Tus sugerencias se suman a tu adhesión.</p>
     <div class="doc-barra">
       <a class="cta" href="documento.pdf" target="_blank" rel="noopener">Descargar el documento completo (PDF)</a>
-      <span class="prio-estado" id="prio-estado">Aún no eliges temas prioritarios.</span>
     </div>
     <div class="nube ejes-temas" id="nube" role="group" aria-label="Temas del documento, por eje">
       <div class="eje-col"><p class="eje-t">Convocar</p><p class="eje-s">Del nicho a la mayoría</p>
@@ -326,7 +325,6 @@ textarea:focus{border-color:var(--slate);outline:none}
       <div class="tp-texto" id="tp-texto"></div>
       <button type="button" class="tp-mas" id="tp-mas">Seguir leyendo</button>
       <div class="tp-acc">
-        <button type="button" class="tp-prio" id="tp-prio" aria-pressed="false"><span aria-hidden="true">☆</span> Marcar como prioritario</button>
         <a href="#firmar" class="tp-sug" id="tp-sug">Sugerir algo sobre este tema →</a>
       </div>
     </article>
@@ -419,7 +417,7 @@ textarea:focus{border-color:var(--slate);outline:none}
 <section class="band" id="firmar">
   <div class="w">
     <h2>Adhiere y participa</h2>
-    <p class="lede">Si compartes esta reflexión programática, adhiere con tu nombre y participa en su desarrollo: elige los temas que te parecen prioritarios y propón ideas.</p>
+    <p class="lede">Si compartes esta reflexión programática, adhiere con tu nombre y participa en su desarrollo con tus ideas.</p>
     <div class="firmar">
       <div>
         <form id="form" novalidate>
@@ -435,7 +433,6 @@ textarea:focus{border-color:var(--slate);outline:none}
             <div class="campo" data-c="milita"><label for="f-milita">¿Militas en el PS? <span class="ayuda">· opcional, no se publica</span></label>
               <select id="f-milita" name="milita"><option value="">Prefiero no responder</option><option>Sí</option><option>No</option></select></div>
           </div>
-          <div class="form-temas" id="form-temas"><b>Tus temas prioritarios</b><div class="chips" id="chips"></div></div>
           <div class="campo" data-c="sugerencia"><label for="f-sug">¿Qué le agregarías o cambiarías? <span class="ayuda">· opcional</span></label><textarea id="f-sug" name="sugerencia" maxlength="1500"></textarea></div>
           <div class="hp" aria-hidden="true"><label>No llenar <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
           <div class="campo" data-c="consiento">
@@ -447,7 +444,7 @@ textarea:focus{border-color:var(--slate);outline:none}
         </form>
         <div class="ok" id="ok" tabindex="-1">
           <h3>Gracias por adherir</h3>
-          <p>Recibimos tu adhesión, tus prioridades y tus ideas. La revisaremos y aparecerá en la lista de adherentes en las próximas horas.</p>
+          <p>Recibimos tu adhesión y tus ideas. La revisaremos y aparecerá en la lista de adherentes en las próximas horas.</p>
           <div class="compartir">
             <a class="cta" id="sh-wa" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
             <a class="cta ghost" id="sh-x" href="#" target="_blank" rel="noopener">Compartir en X</a>
@@ -577,35 +574,17 @@ function abrirTema(id){
   mas.textContent = 'Seguir leyendo (' + t.p.length + ' párrafos)';
   panel.hidden = false;
   document.querySelectorAll('.palabra').forEach(b => b.setAttribute('aria-expanded', b.dataset.id === id ? 'true' : 'false'));
-  pintarPrio();
   panel.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 function cerrarTema(){ temaAbierto = null; panel.hidden = true; document.querySelectorAll('.palabra').forEach(b => b.setAttribute('aria-expanded', 'false')); }
-function pintarPrio(){
-  document.querySelectorAll('.palabra').forEach(b => { const k = PRIO.indexOf(b.dataset.id); b.classList.toggle('prio', k >= 0); if (k >= 0) b.dataset.rank = k + 1; });
-  if (temaAbierto) { const k = PRIO.indexOf(temaAbierto), b = $('#tp-prio');
-    b.setAttribute('aria-pressed', k >= 0 ? 'true' : 'false');
-    b.innerHTML = ''; b.append(el('span', null, k >= 0 ? '★ ' : '☆ '), document.createTextNode(k >= 0 ? 'Prioridad ' + (k + 1) + ' · quitar' : 'Marcar como prioritario')); }
-  $('#prio-estado').textContent = PRIO.length ? 'Elegiste ' + PRIO.length + ' de 3 temas prioritarios.' : 'Aún no eliges temas prioritarios.';
-  const ch = $('#chips'); ch.replaceChildren();
-  if (!PRIO.length) ch.append(el('span', 'nota', 'Ninguno todavía. Puedes elegir hasta tres en la sección de temas.'));
-  PRIO.forEach(id => { const c = el('span', 'chip', TITULOS[id] + ' '); const x = el('button', null, '×'); x.type = 'button'; x.setAttribute('aria-label', 'Quitar ' + TITULOS[id]); x.addEventListener('click', () => { PRIO.splice(PRIO.indexOf(id), 1); pintarPrio(); }); c.append(x); ch.append(c); });
-}
 document.querySelectorAll('.palabra').forEach(b => b.addEventListener('click', () => abrirTema(b.dataset.id)));
 $('#tp-mas').addEventListener('click', () => { $('#tp-texto').classList.remove('corto'); $('#tp-mas').hidden = true; });
-$('#tp-prio').addEventListener('click', () => {
-  const id = temaAbierto; if (!id) return; const k = PRIO.indexOf(id);
-  if (k >= 0) PRIO.splice(k, 1); else if (PRIO.length < 3) PRIO.push(id);
-  else { $('#prio-estado').textContent = 'Ya elegiste 3 temas. Quita uno para elegir otro.'; return; }
-  pintarPrio();
-});
 $('#tp-sug').addEventListener('click', e => {
   e.preventDefault(); if (!temaAbierto) return;
   const t = $('#f-sug'), pref = '[' + TITULOS[temaAbierto] + '] ';
   if (!t.value.includes(pref)) t.value = (t.value ? t.value.trimEnd() + '\n' : '') + pref;
   $('#firmar').scrollIntoView(); setTimeout(() => { t.focus(); t.setSelectionRange(t.value.length, t.value.length); }, 400);
 });
-pintarPrio();
 if (CONFIG.CONTACTO) $('#contacto').textContent = CONFIG.CONTACTO;
 
 /* Formulario */
