@@ -2,12 +2,18 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Por un Partido Socialista con vocación de mayoría · Convocatoria programática (beta)</title>
+<title>Por un Partido Socialista con vocación de mayoría · Convocatoria programática</title>
 <meta name="description" content="Por un Partido Socialista con vocación de mayoría. Una reflexión programática desde el socialismo y el progresismo. Lee la propuesta, adhiere y participa.">
 <meta property="og:title" content="Por un Partido Socialista con vocación de mayoría">
 <meta property="og:description" content="Una reflexión programática desde el socialismo y el progresismo. Lee la propuesta, adhiere y participa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vocaciondemayoria.cl/">
+<meta property="og:image" content="https://vocaciondemayoria.cl/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://vocaciondemayoria.cl/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -226,7 +232,7 @@ textarea:focus{border-color:var(--slate);outline:none}
 
 <nav class="nav" aria-label="Principal">
   <div class="w">
-    <a class="logo" href="#inicio"><i aria-hidden="true"></i><span>Vocación de mayoría</span><span class="beta">Beta</span></a>
+    <a class="logo" href="#inicio"><i aria-hidden="true"></i><span>Vocación de mayoría</span></a>
     <div class="links">
       <a href="#carta">La propuesta</a>
       <a href="#documento">Temas</a>
@@ -235,7 +241,6 @@ textarea:focus{border-color:var(--slate);outline:none}
     </div>
   </div>
 </nav>
-<p class="aviso-beta">Versión beta en revisión.</p>
 
 <header class="hero" id="inicio">
   <div class="w">
@@ -458,7 +463,7 @@ textarea:focus{border-color:var(--slate);outline:none}
         <ul>
           <li>Guardamos tu nombre, tu correo, tu cargo u organización y tu comuna o región. Solo se publican tu nombre y tu cargo u organización.</li>
           <li>Tu correo y tu respuesta sobre militancia no se publican nunca.</li>
-          <li>Puedes pedir que retiremos tu adhesión en cualquier momento escribiendo al correo de contacto.</li>
+          <li>Puedes pedir que retiremos tu adhesión en cualquier momento.</li>
         </ul>
       </aside>
     </div>
@@ -478,8 +483,7 @@ textarea:focus{border-color:var(--slate);outline:none}
 
 <footer>
   <div class="w">
-    <span>Por un Partido Socialista con vocación de mayoría · Convocatoria programática, 2026 · versión beta</span>
-    <span>Contacto: <span id="contacto">por definir</span></span>
+    <span>Por un Partido Socialista con vocación de mayoría · Convocatoria programática, 2026</span>
     <span class="aviso-pie">Iniciativa de personas que se reconocen en el socialismo chileno. No es una instancia oficial del Partido Socialista de Chile.</span>
   </div>
 </footer>
@@ -599,7 +603,7 @@ $('#tp-sug').addEventListener('click', e => {
   if (!t.value.includes(pref)) t.value = (t.value ? t.value.trimEnd() + '\n' : '') + pref;
   $('#firmar').scrollIntoView(); setTimeout(() => { t.focus(); t.setSelectionRange(t.value.length, t.value.length); }, 400);
 });
-if (CONFIG.CONTACTO) $('#contacto').textContent = CONFIG.CONTACTO;
+
 
 /* Formulario */
 const form = $('#form'), estado = $('#estado');
