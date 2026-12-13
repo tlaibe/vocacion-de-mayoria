@@ -437,7 +437,7 @@ textarea:focus{border-color:var(--slate);outline:none}
           <div class="campo" data-c="sugerencia"><label for="f-sug">¿Qué le agregarías o cambiarías? <span class="ayuda">· opcional</span></label><textarea id="f-sug" name="sugerencia" maxlength="1500"></textarea></div>
           <div class="hp" aria-hidden="true"><label>No llenar <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
           <div class="campo" data-c="consiento">
-            <label class="check"><input type="checkbox" id="f-consiento" name="consiento" required><span>Autorizo que se publiquen mi nombre, mi cargo u organización y mi comuna como adherente de esta convocatoria.</span></label>
+            <label class="check"><input type="checkbox" id="f-consiento" name="consiento" required><span>Autorizo que se publiquen mi nombre y mi cargo u organización como adherente de esta convocatoria.</span></label>
             <div class="err">Necesitamos tu autorización para publicar tu adhesión.</div>
           </div>
           <label class="check"><input type="checkbox" id="f-contacto" name="contacto"><span>Quiero recibir novedades sobre esta iniciativa.</span></label>
@@ -456,7 +456,7 @@ textarea:focus{border-color:var(--slate);outline:none}
         <h3>Sobre tus datos</h3>
         <p>Adherir a esta convocatoria expresa una opinión política. Por eso solo publicamos lo que autorizas:</p>
         <ul>
-          <li>Se publican tu nombre, tu cargo u organización y tu comuna o región.</li>
+          <li>Guardamos tu nombre, tu correo, tu cargo u organización y tu comuna o región. Solo se publican tu nombre y tu cargo u organización.</li>
           <li>Tu correo y tu respuesta sobre militancia no se publican nunca.</li>
           <li>Puedes pedir que retiremos tu adhesión en cualquier momento escribiendo al correo de contacto.</li>
         </ul>
@@ -502,10 +502,10 @@ const RESPALDO = [
   {nombre:"Nicole Cardoch", cargo_organizacion:"Periodista, ex subsecretaria segegob", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Ricardo Montero", cargo_organizacion:"Abogado, ex subsecretario Defensa", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Patricia Silva", cargo_organizacion:"Abogada, ex subsecretaria Segpres", comuna_region:"", mundo:"", tipo:"Fundador"},
-  {nombre:"Andrés Smith", cargo_organizacion:"Ingeniero ambiental", comuna_region:"", mundo:"", tipo:"Fundador"},
+  {nombre:"Andrés Smith", cargo_organizacion:"Ingeniero ambiental, investigador FIEL", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Juan Pablo Castro", cargo_organizacion:"Economista, ex presidente del Centro de Estudiantes de Ingeniería Comercial U. de Chile", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Tomás Laibe", cargo_organizacion:"Cientista político, ex convencional de Aysén", comuna_region:"", mundo:"", tipo:"Fundador"},
-  {nombre:"Silvia Silva", cargo_organizacion:"Presidenta Ajunji", comuna_region:"", mundo:"", tipo:"Fundador"},
+  {nombre:"Silvia Silva", cargo_organizacion:"Presidenta Ajunji, vicepresidenta CUT", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Lautaro Videla", cargo_organizacion:"Secretario Unapyme", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Paola Morales", cargo_organizacion:"Presidenta ASOF", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Allan Álvarez", cargo_organizacion:"Economista, ex presidente de la Juventud Socialista", comuna_region:"", mundo:"", tipo:"Fundador"},
@@ -517,10 +517,10 @@ const RESPALDO = [
   {nombre:"Karina Delfino", cargo_organizacion:"Alcaldesa de Quinta Normal", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Jessica López", cargo_organizacion:"Ex ministra MOP", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Gloria de la Fuente", cargo_organizacion:"Presidenta Fundación Horizonte Ciudadano", comuna_region:"", mundo:"", tipo:"Fundador"},
-  {nombre:"Ignacia Fernández", cargo_organizacion:"Ex subsecretaria", comuna_region:"", mundo:"", tipo:"Fundador"},
+  {nombre:"Ignacia Fernández", cargo_organizacion:"Ex subsecretaria de Agricultura", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Flavio Quezada", cargo_organizacion:"Académico Universidad Arturo Prat", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Sebastián Salazar", cargo_organizacion:"Académico Universidad Alberto Hurtado", comuna_region:"", mundo:"", tipo:"Fundador"},
-  {nombre:"Claudia Sarmiento", cargo_organizacion:"Académica", comuna_region:"", mundo:"", tipo:"Fundador"},
+  {nombre:"Claudia Sarmiento", cargo_organizacion:"Académica UAI", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Marco Antonio Vásquez", cargo_organizacion:"Académico UFRO y ex concejal de Temuco", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Ronald Kliebs", cargo_organizacion:"Académico UFRO", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Roberto Grandón", cargo_organizacion:"Conaban – CUT", comuna_region:"", mundo:"", tipo:"Fundador"},
@@ -550,7 +550,8 @@ const RESPALDO = [
   {nombre:"Rocío Lecaros", cargo_organizacion:"Presidenta JS Región de Coquimbo", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Gabriela Castro", cargo_organizacion:"Dirigenta universitaria U. de Atacama", comuna_region:"", mundo:"", tipo:"Fundador"},
   {nombre:"Jessica Gallardo", cargo_organizacion:"Concejala de Chile Chico", comuna_region:"", mundo:"", tipo:"Fundador"},
-  {nombre:"Celso López", cargo_organizacion:"Académico", comuna_region:"", mundo:"", tipo:"Fundador"}
+  {nombre:"Celso López", cargo_organizacion:"Académico", comuna_region:"", mundo:"", tipo:"Fundador"},
+  {nombre:"Julián Ortiz", cargo_organizacion:"Abogado", comuna_region:"", mundo:"", tipo:"Fundador"}
 ];
 const $ = (s) => document.querySelector(s);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -668,10 +669,10 @@ function pintar() {
 }
 /* Impulsores destacados: nombre, cargo y cuña (q). Si q está vacío se muestra el espacio reservado. */
 const DESTACADOS = [
-  {n:"Mario Marcel", c:"Economista, ex ministro de Hacienda", q:"", f:"fotos/marcel.jpg"},
-  {n:"Silvia Silva", c:"Presidenta Ajunji", q:"", f:"fotos/silva.jpg"},
+  {n:"Mario Marcel", c:"Ex ministro de Hacienda", q:"", f:"fotos/marcel.jpg"},
+  {n:"Silvia Silva", c:"Vicepresidenta CUT", q:"", f:"fotos/silva.jpg"},
   {n:"Paola Morales", c:"Presidenta ASOF", q:"", f:"fotos/morales.jpg"},
-  {n:"Ignacia Fernández", c:"Ex subsecretaria", q:"", f:"fotos/fernandez.jpg"},
+  {n:"Ignacia Fernández", c:"Ex subsecretaria de Agricultura", q:"", f:"fotos/fernandez.jpg"},
   {n:"Catalina Jofré", c:"Ex presidenta FEUC", q:"", f:"fotos/jofre.jpg"},
   {n:"Óscar Crisóstomo", c:"Gobernador de Ñuble", q:"", f:"fotos/crisostomo.jpg"}
 ];
