@@ -13,6 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@vocacionmayoria">
 <link rel="canonical" href="https://vocaciondemayoria.cl/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -486,6 +487,7 @@ textarea:focus{border-color:var(--slate);outline:none}
     <span>Por un Partido Socialista con vocación de mayoría · Convocatoria programática, 2026</span>
     <span><a href="afiches-vocacion-de-mayoria.zip" download>Descargar afiches de difusión</a></span>
     <span>Contacto: <a href="mailto:contacto@vocaciondemayoria.cl">contacto@vocaciondemayoria.cl</a></span>
+    <span>Síguenos: <a href="https://www.instagram.com/vocaciondemayoria.cl/" target="_blank" rel="noopener">Instagram @vocaciondemayoria.cl</a> · <a href="https://x.com/vocacionmayoria" target="_blank" rel="noopener">X @vocacionmayoria</a></span>
     <span class="aviso-pie">Iniciativa de personas que se reconocen en el socialismo chileno. No es una instancia oficial del Partido Socialista de Chile.</span>
   </div>
 </footer>
@@ -647,7 +649,7 @@ form.addEventListener('submit', async e => {
 const url = 'https://vocaciondemayoria.cl';
 const msg = 'Acabo de adherir al documento «Por un Partido Socialista con vocación de mayoría». Te invito a leerlo y sumarte: ';
 $('#sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg + 'vocaciondemayoria.cl');
-$('#sh-x').href = 'https://x.com/intent/post?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(url);
+$('#sh-x').href = 'https://x.com/intent/post?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(url) + '&via=vocacionmayoria';
 
 /* Adherentes */
 function parseCSV(t) {
