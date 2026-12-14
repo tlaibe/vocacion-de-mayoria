@@ -54,10 +54,10 @@ a{color:var(--rojo)}
 @media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
 .bajada{font-size:clamp(17px,1.8vw,20px);color:var(--sub);margin:0 0 28px;max-width:36em}
 .acc{display:flex;gap:12px;flex-wrap:wrap}
-.numeros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:3px solid var(--ink)}
+.numeros{display:grid;grid-template-columns:minmax(0,1fr);border-top:3px solid var(--ink)}
 .num{padding:18px 16px 4px 0}
 .num+.num{padding-left:24px;border-left:1px solid var(--rule)}
-.num strong{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(64px,9vw,120px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.num strong{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(64px,9vw,120px);line-height:1;color:var(--rojo);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .num+.num strong{color:var(--rojo)}
 .num span{display:block;margin-top:10px;font-size:16px;color:var(--sub)}
 .chart{border-top:3px solid var(--ink);padding-top:14px}
@@ -256,8 +256,7 @@ textarea:focus{border-color:var(--slate);outline:none}
         </div>
       </div>
       <div class="numeros" aria-label="Estado de la convocatoria">
-        <div class="num"><strong id="c-fund">—</strong><span>impulsores</span></div>
-        <div class="num"><strong id="c-total">—</strong><span>adhesiones</span></div>
+        <div class="num"><strong id="c-total">—</strong><span>personas ya firman esta convocatoria</span></div>
       </div>
     </div>
   </div>
@@ -668,8 +667,7 @@ let DATA = [];
 const esFund = r => /fundador/i.test(r.tipo || '');
 function pintar() {
   const fs = DATA.filter(r => r.nombre), fund = fs.filter(esFund);
-  const adh = fs.length - fund.length; $('#c-total').textContent = adh > 0 ? adh.toLocaleString('es-CL') : '—';
-  $('#c-fund').textContent = fund.length.toLocaleString('es-CL');
+  $('#c-total').textContent = fs.length ? fs.length.toLocaleString('es-CL') : '—';
 
   destacar();
   listar();
