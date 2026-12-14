@@ -450,7 +450,7 @@ textarea:focus{border-color:var(--slate);outline:none}
         </form>
         <div class="ok" id="ok" tabindex="-1">
           <h3>Gracias por adherir</h3>
-          <p>Recibimos tu adhesión y tus ideas. La revisaremos y aparecerá en la lista de adherentes en las próximas horas.</p>
+          <p>Recibimos tu adhesión. La revisaremos y aparecerá en la lista de adherentes en las próximas horas. Ayúdanos a sumar a más personas:</p>
           <div class="compartir">
             <a class="cta" id="sh-wa" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
             <a class="cta ghost" id="sh-x" href="#" target="_blank" rel="noopener">Compartir en X</a>
@@ -644,9 +644,9 @@ form.addEventListener('submit', async e => {
   const ok = $('#ok'); ok.style.display = 'block'; ok.focus();
   if (!CONFIG.FORM_ACTION) ok.querySelector('p').textContent = 'Versión beta: el formulario todavía no está conectado, así que esta adhesión no se guardó.';
 });
-const url = location.href.split('#')[0];
-const msg = 'Adherí a la convocatoria «Por un Partido Socialista con vocación de mayoría». Súmate: ';
-$('#sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg + url);
+const url = 'https://vocaciondemayoria.cl';
+const msg = 'Acabo de adherir al documento «Por un Partido Socialista con vocación de mayoría». Te invito a leerlo y sumarte: ';
+$('#sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg + 'vocaciondemayoria.cl');
 $('#sh-x').href = 'https://x.com/intent/post?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(url);
 
 /* Adherentes */
